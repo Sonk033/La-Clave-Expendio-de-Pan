@@ -473,7 +473,7 @@
     }
 
     .grid-datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-    .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; max-width: 100%; }
+    .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; max-width: 100%; }
     .filtros input, .filtros select {
       padding: 7px 11px;
       border: 1px solid var(--borde);
@@ -484,36 +484,6 @@
       max-width: 100%;
     }
     .filtros input[type="search"] { flex: 1; min-width: 220px; }
-
-    /* CHIPS RÁPIDOS DE CATEGORÍA */
-    .chips-categorias {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 14px;
-      max-width: 100%;
-    }
-    .cat-chip {
-      padding: 4px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--borde);
-      background: var(--crema);
-      color: var(--muted);
-      font-size: 0.74rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
-    }
-    .cat-chip:hover {
-      border-color: var(--cafe);
-      color: var(--texto);
-      background: var(--crema-suave);
-    }
-    .cat-chip.activa {
-      background: var(--cafe);
-      border-color: var(--cafe);
-      color: #fff;
-    }
 
     .dash-atajos-bar {
       display: flex;
@@ -1552,24 +1522,9 @@
       .nota-contador { font-size: 0.64rem; }
 
       .admin-form-grid { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-      .filtros { gap: 6px; margin-bottom: 8px; width: 100%; }
+      .filtros { gap: 6px; margin-bottom: 10px; width: 100%; }
       .filtros input, .filtros select { padding: 6px 8px; font-size: 0.78rem; width: 100%; min-width: 0; max-width: 100%; border-radius: 8px; }
       .filtros .btn { padding: 5px 9px; font-size: 0.72rem; }
-
-      .chips-categorias {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        overflow-y: hidden;
-        padding-bottom: 2px;
-        margin-bottom: 10px;
-        gap: 6px;
-        width: 100%;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-        -webkit-overflow-scrolling: touch;
-      }
-      .chips-categorias::-webkit-scrollbar { display: none; }
-      .cat-chip { flex-shrink: 0; padding: 4px 10px; font-size: 0.72rem; }
 
       /* GRID DE 2 COLUMNAS EN SMARTPHONE */
       .catalogo-grid {
@@ -2187,8 +2142,6 @@
           </select>
           <button type="button" id="btn-solo-cantidad" class="btn btn-secundario btn-chip-filtro" onclick="alternarSoloConCantidad()">🛒 Con cantidad</button>
         </div>
-
-        <div id="chips-categorias" class="chips-categorias" aria-label="Acceso rápido a categorías"></div>
 
         <div id="catalogo-grid" class="catalogo-grid"></div>
       </div>
@@ -4440,48 +4393,17 @@
 
     function poblarCategorias() {
       const sel = document.getElementById("filtrar-cat");
-      const chipsWrap = document.getElementById("chips-categorias");
+      if (!sel) return;
       const prev = sel.value;
       const cats = Array.from(new Set(estado.catalogo.map(function(x) { return x.categoria; }).filter(Boolean))).sort();
 
       sel.innerHTML = '<option value="">Todas las categorías</option>' +
         cats.map(function(c) { return '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>'; }).join("");
       if (cats.includes(prev)) sel.value = prev;
-
-      if (chipsWrap) {
-        const catActiva = sel.value;
-        const botones = [
-          '<button type="button" class="cat-chip' + (!catActiva ? " activa" : "") + '" onclick="seleccionarCategoriaChip(\'\')">Todos</button>'
-        ].concat(cats.map(function(c) {
-          const activa = catActiva === c;
-          return '<button type="button" class="cat-chip' + (activa ? " activa" : "") + '" onclick="seleccionarCategoriaChip(\'' + escapeHtml(c) + '\')">' + escapeHtml(c) + '</button>';
-        }));
-        chipsWrap.innerHTML = botones.join("");
-      }
-    }
-
-    function seleccionarCategoriaChip(cat) {
-      const sel = document.getElementById("filtrar-cat");
-      if (sel) sel.value = cat || "";
-      renderChipsCategorias();
-      renderCatalogo();
     }
 
     function onCambiarCategoriaSelect() {
-      renderChipsCategorias();
       renderCatalogo();
-    }
-
-    function renderChipsCategorias() {
-      const chipsWrap = document.getElementById("chips-categorias");
-      const sel = document.getElementById("filtrar-cat");
-      if (!chipsWrap || !sel) return;
-      const actual = sel.value;
-      chipsWrap.querySelectorAll(".cat-chip").forEach(function(btn) {
-        const esTodos = btn.textContent.trim() === "Todos";
-        const coincide = esTodos ? !actual : (btn.textContent.trim() === actual);
-        btn.classList.toggle("activa", coincide);
-      });
     }
 
     function alternarSoloConCantidad() {
