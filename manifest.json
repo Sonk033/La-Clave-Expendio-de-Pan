@@ -1,19 +1,19 @@
 {
-  "name": "Panadería La Tradicional",
-  "short_name": "La Tradicional",
-  "start_url": "/panaderia-la-tradicional/",
-  "scope": "/panaderia-la-tradicional/",
+  "name": "La Clave — Expendio de Pan",
+  "short_name": "La Clave",
+  "start_url": "./",
+  "scope": "/La-Clave-Expendio-de-Pan/",
   "display": "standalone",
-  "background_color": "#fbf6f1",
-  "theme_color": "#8c4f27",
+  "background_color": "#1A1715",
+  "theme_color": "#1A1715",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/3081/3081967.png",
+      "src": "logo-la-clave.jpg.jpeg",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/3081/3081967.png",
+      "src": "logo-la-clave.jpg.jpeg",
       "sizes": "512x512",
       "type": "image/png"
     }
