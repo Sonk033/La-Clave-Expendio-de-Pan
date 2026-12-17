@@ -3,54 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Panadería "La tradicional" — Solicitud de pan</title>
+  <title>La Clave — Expendio de Pan | Pan con sabor y buen tumbao</title>
   <link rel="manifest" href="manifest.json" />
-  <meta name="theme-color" content="#d97724" />
+  <meta name="theme-color" content="#1A1715" />
   <style>
     :root {
-      --cafe: #d97724;
-      --cafe-oscuro: #b85d14;
-      --dorado: #f59e0b;
-      --crema: #f7f4f0;
-      --crema-suave: #efe8df;
-      --superficie: #ffffff;
-      --superficie-hover: #faf6f2;
-      --campo-deshab: #f3ede6;
-      --borde: #dfd3c5;
-      --divisor-suave: #ebe1d5;
-      --texto: #1e1814;
-      --muted: #6e6056;
+      --cafe: #C85A32;
+      --cafe-oscuro: #A34523;
+      --dorado: #E5A94C;
+      --crema: #F5EFE6;
+      --crema-suave: #EBE2D5;
+      --superficie: #FFFDF9;
+      --superficie-hover: #F2EAE0;
+      --campo-deshab: #EBE2D5;
+      --borde: #D8CBB9;
+      --divisor-suave: #E6DBD0;
+      --texto: #1A1715;
+      --muted: #66584C;
       --verde: #1ea653;
       --verde-oscuro: #157a3c;
       --rojo: #b42318;
-      --sombra-card: rgba(30, 20, 12, 0.06);
-      --sombra-fija: rgba(30, 20, 12, 0.12);
-      --activo-bg: #fff9f2;
-      --activo-sombra: rgba(217, 119, 36, 0.22);
+      --sombra-card: rgba(26, 23, 21, 0.08);
+      --sombra-fija: rgba(26, 23, 21, 0.14);
+      --activo-bg: #FFF6EA;
+      --activo-sombra: rgba(229, 169, 76, 0.28);
+      --header-bg: #1A1715;
+      --header-bg-alt: #241914;
+      --header-texto: #F5EFE6;
       --sidebar-pc: 84px;
       --rail-pc: 300px;
     }
 
     body.modo-oscuro {
-      --cafe: #e07a22;
-      --cafe-oscuro: #b85d14;
-      --dorado: #f59e0b;
-      --crema: #12100e;
-      --crema-suave: #241f1b;
-      --superficie: #191614;
-      --superficie-hover: #211d1a;
-      --campo-deshab: #201c19;
-      --borde: #2f2924;
-      --divisor-suave: #26211d;
-      --texto: #f5efe9;
-      --muted: #9e9186;
+      --cafe: #C85A32;
+      --cafe-oscuro: #A34523;
+      --dorado: #E5A94C;
+      --crema: #1A1715;
+      --crema-suave: #241914;
+      --superficie: #221A16;
+      --superficie-hover: #2C221D;
+      --campo-deshab: #261E1A;
+      --borde: #3A2E27;
+      --divisor-suave: #312620;
+      --texto: #F5EFE6;
+      --muted: #B8AA9C;
       --verde: #198754;
       --verde-oscuro: #146c43;
       --rojo: #f06d62;
       --sombra-card: rgba(0, 0, 0, 0.45);
       --sombra-fija: rgba(0, 0, 0, 0.65);
-      --activo-bg: #221810;
-      --activo-sombra: rgba(245, 158, 11, 0.28);
+      --activo-bg: #2C2017;
+      --activo-sombra: rgba(229, 169, 76, 0.30);
+      --header-bg: #14110F;
+      --header-bg-alt: #1A1715;
+      --header-texto: #F5EFE6;
     }
 
     * {
@@ -91,8 +97,8 @@
 
     input:focus, select:focus {
       outline: none;
-      border-color: var(--cafe);
-      box-shadow: 0 0 0 3px rgba(224, 122, 34, 0.22);
+      border-color: var(--dorado);
+      box-shadow: 0 0 0 3px rgba(229, 169, 76, 0.25);
     }
 
     /* BARRA LATERAL IZQUIERDA (PC) */
@@ -102,8 +108,8 @@
       left: 0;
       bottom: 0;
       width: var(--sidebar-pc);
-      background: var(--superficie);
-      border-right: 1px solid var(--borde);
+      background: var(--header-bg);
+      border-right: 1px solid rgba(229, 169, 76, 0.25);
       z-index: 36;
       display: flex;
       flex-direction: column;
@@ -116,16 +122,24 @@
       display: none;
     }
     .sidebar-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(224, 122, 34, 0.16);
-      border: 1px solid rgba(224, 122, 34, 0.35);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #241914;
+      border: 2px solid var(--dorado);
       display: grid;
       place-items: center;
       font-size: 1.35rem;
       margin-bottom: 6px;
       flex-shrink: 0;
+      overflow: hidden;
+    }
+    .sidebar-logo img,
+    .marca-icono img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .sidebar-nav {
       display: flex;
@@ -138,7 +152,7 @@
       width: 100%;
       border: 1px solid transparent;
       background: transparent;
-      color: var(--muted);
+      color: #C9BCAE;
       border-radius: 10px;
       padding: 8px 4px;
       display: flex;
@@ -152,13 +166,13 @@
       transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
     }
     .sidebar-btn:hover {
-      background: var(--crema-suave);
-      color: var(--texto);
+      background: rgba(229, 169, 76, 0.12);
+      color: #F5EFE6;
     }
     .sidebar-btn.activo {
-      background: rgba(224, 122, 34, 0.16);
+      background: rgba(229, 169, 76, 0.18);
       color: var(--dorado);
-      border-color: rgba(245, 158, 11, 0.35);
+      border-color: rgba(229, 169, 76, 0.45);
     }
     .sidebar-btn span.ico {
       font-size: 1.05rem;
@@ -171,12 +185,12 @@
       gap: 8px;
       width: 100%;
       padding-top: 8px;
-      border-top: 1px solid var(--divisor-suave);
+      border-top: 1px solid rgba(229, 169, 76, 0.2);
     }
     .sidebar-cli-tag {
       font-size: 0.65rem;
       font-weight: 800;
-      color: var(--muted);
+      color: #C9BCAE;
       text-align: center;
       max-width: 100%;
       overflow: hidden;
@@ -189,9 +203,9 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: var(--superficie);
-      border-bottom: 1px solid var(--borde);
-      color: var(--texto);
+      background: linear-gradient(135deg, var(--header-bg) 0%, var(--header-bg-alt) 100%);
+      border-bottom: 2px solid var(--dorado);
+      color: var(--header-texto);
       padding: 10px 20px;
     }
     .header-inner {
@@ -209,20 +223,22 @@
       flex-shrink: 0;
     }
     .marca-icono {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: rgba(224, 122, 34, 0.16);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #241914;
+      border: 2px solid var(--dorado);
       color: var(--dorado);
       display: grid;
       place-items: center;
       font-size: 1.05rem;
       font-weight: 800;
       flex-shrink: 0;
+      overflow: hidden;
     }
     .marca-texto { text-align: left; }
-    header h1 { font-size: 1.05rem; font-weight: 800; line-height: 1.15; white-space: nowrap; }
-    header p { font-size: 0.74rem; color: var(--muted); margin-top: 1px; white-space: nowrap; }
+    header h1 { font-size: 1.05rem; font-weight: 800; line-height: 1.15; white-space: nowrap; color: #F5EFE6; }
+    header p { font-size: 0.74rem; color: var(--dorado); margin-top: 1px; white-space: nowrap; font-style: italic; }
     .header-acciones {
       display: flex;
       align-items: center;
@@ -232,7 +248,6 @@
       min-width: 0;
     }
 
-    /* En PC, Historial y Panel ya están en la barra lateral izquierda */
     @media screen and (min-width: 761px) {
       #btn-mis-pedidos,
       #btn-dashboard {
@@ -243,6 +258,7 @@
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
+        color: #F5EFE6;
       }
     }
 
@@ -260,32 +276,27 @@
     }
     .btn:active { transform: scale(0.97); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-instalar {
-      background: var(--crema-suave);
-      color: var(--texto);
-      border: 1px solid var(--borde);
+    .btn-instalar,
+    .btn-tema,
+    .btn-salir {
+      background: rgba(245, 239, 230, 0.1);
+      color: #F5EFE6;
+      border: 1px solid rgba(229, 169, 76, 0.38);
       display: inline-flex;
       align-items: center;
       gap: 5px;
     }
-    .btn-instalar:hover { border-color: var(--cafe); }
-    .btn-tema, .btn-salir {
-      background: var(--crema-suave);
-      color: var(--texto);
-      border: 1px solid var(--borde);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .btn-tema:hover, .btn-salir:hover { border-color: var(--cafe); }
-    .btn-primario { background: var(--cafe); color: #fff; padding: 8px 15px; font-size: 0.84rem; }
+    .btn-instalar:hover,
+    .btn-tema:hover,
+    .btn-salir:hover { border-color: var(--dorado); background: rgba(229, 169, 76, 0.18); }
+    .btn-primario { background: var(--cafe); color: #FFFDF9; border: 1px solid rgba(229, 169, 76, 0.55); padding: 8px 15px; font-size: 0.84rem; }
     .btn-primario:hover { background: var(--cafe-oscuro); }
     .btn-secundario { background: var(--crema-suave); color: var(--texto); border: 1px solid var(--borde); padding: 8px 13px; font-size: 0.82rem; display: inline-flex; align-items: center; gap: 5px; }
-    .btn-secundario:hover { border-color: var(--cafe); }
+    .btn-secundario:hover { border-color: var(--dorado); }
     .btn-chip-filtro.activo {
       background: var(--cafe);
-      color: #fff;
-      border-color: var(--cafe);
+      color: #FFFDF9;
+      border-color: var(--dorado);
       box-shadow: 0 2px 6px var(--activo-sombra);
     }
     .btn-verde {
@@ -386,6 +397,31 @@
     }
 
     .login-card { max-width: 440px; margin: 44px auto; }
+    .login-brand-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--divisor-suave);
+    }
+    .login-logo-img {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--dorado);
+      margin-bottom: 10px;
+      background: #1A1715;
+    }
+    .login-eslogan {
+      font-size: 0.84rem;
+      font-style: italic;
+      color: var(--dorado);
+      font-weight: 700;
+      margin-top: 2px;
+    }
     .campo { margin-bottom: 14px; min-width: 0; }
     .campo label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
     .campo input, .campo select {
@@ -555,8 +591,8 @@
     }
     .admin-tab.activa {
       background: var(--cafe);
-      color: #fff;
-      border-color: var(--cafe);
+      color: #FFFDF9;
+      border-color: var(--dorado);
       box-shadow: 0 2px 6px var(--activo-sombra);
     }
     .dash-kpis {
@@ -664,7 +700,7 @@
     .badge-cliente-activo {
       display: inline-block;
       background: var(--cafe);
-      color: #fff;
+      color: #FFFDF9;
       padding: 3px 10px;
       border-radius: 999px;
       font-size: 0.76rem;
@@ -686,9 +722,7 @@
       font-size: 0.82rem;
     }
 
-    /* =======================================================================
-       VITRINA DE PRODUCTOS (PC: 4 COLUMNAS)
-       ======================================================================= */
+    /* VITRINA DE PRODUCTOS (PC: 4 COLUMNAS) */
     .catalogo-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -756,13 +790,13 @@
       position: absolute;
       top: 7px;
       left: 7px;
-      background: rgba(18, 16, 14, 0.82);
-      color: #e5ddd5;
+      background: rgba(26, 23, 21, 0.86);
+      color: #F5EFE6;
       font-size: 0.66rem;
       font-weight: 800;
       padding: 2px 7px;
       border-radius: 6px;
-      border: 1px solid rgba(255,255,255,0.12);
+      border: 1px solid rgba(229, 169, 76, 0.3);
       letter-spacing: 0.02em;
       pointer-events: none;
     }
@@ -771,7 +805,7 @@
       top: 7px;
       right: 7px;
       background: var(--dorado);
-      color: #18110b;
+      color: #1A1715;
       font-size: 0.7rem;
       font-weight: 900;
       padding: 2px 8px;
@@ -814,7 +848,7 @@
     }
     .pan-precio { font-weight: 800; color: var(--texto); font-size: 0.82rem; }
     .pan-importe { font-size: 0.74rem; font-weight: 700; color: var(--muted); }
-    .pan-card.con-cantidad .pan-importe { color: var(--dorado); font-weight: 800; }
+    .pan-card.con-cantidad .pan-importe { color: var(--cafe); font-weight: 800; }
 
     .controles-rapidos-wrap {
       padding: 0 10px 10px 10px;
@@ -873,7 +907,7 @@
     }
     .qty-chip-btn:hover {
       background: var(--crema-suave);
-      border-color: var(--cafe);
+      border-color: var(--dorado);
       color: var(--texto);
     }
 
@@ -898,7 +932,8 @@
     .amazon-rail-top {
       padding: 16px 14px 12px 14px;
       border-bottom: 1px solid var(--borde);
-      background: var(--superficie);
+      background: var(--header-bg);
+      color: #F5EFE6;
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
@@ -913,13 +948,13 @@
     .amazon-rail-titulo {
       font-size: 0.95rem;
       font-weight: 800;
-      color: var(--texto);
+      color: #F5EFE6;
     }
     .amazon-rail-cerrar-movil {
       display: none;
-      background: var(--crema);
-      border: 1px solid var(--borde);
-      color: var(--muted);
+      background: rgba(245, 239, 230, 0.12);
+      border: 1px solid rgba(229, 169, 76, 0.35);
+      color: #F5EFE6;
       border-radius: 6px;
       padding: 2px 7px;
       font-size: 0.72rem;
@@ -931,11 +966,11 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 4px;
     }
-    .amazon-rail-label { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .amazon-rail-label { font-size: 0.72rem; color: #C9BCAE; font-weight: 600; }
     .amazon-rail-subtotal { font-size: 1.15rem; font-weight: 900; color: var(--dorado); font-variant-numeric: tabular-nums; }
-    .amazon-rail-pzs { font-size: 0.74rem; color: var(--muted); font-weight: 700; }
+    .amazon-rail-pzs { font-size: 0.74rem; color: #C9BCAE; font-weight: 700; }
 
     .amazon-rail-lista {
       flex: 1;
@@ -1032,7 +1067,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .amazon-rail-btn-ticket:hover { border-color: var(--cafe); }
+    .amazon-rail-btn-ticket:hover { border-color: var(--dorado); }
     .amazon-rail-btn-vaciar {
       padding: 7px 8px;
       border-radius: 8px;
@@ -1097,7 +1132,13 @@
       font-weight: 900;
       font-size: 16.5px;
       letter-spacing: 0.4px;
-      margin-bottom: 2px;
+      margin-bottom: 1px;
+    }
+    .hoja-eslogan {
+      font-size: 11px;
+      font-style: italic;
+      opacity: 0.85;
+      margin-bottom: 3px;
     }
     .hoja-meta-linea {
       display: flex;
@@ -1148,13 +1189,13 @@
       gap: 6px;
     }
     .bloque-precio-sub {
-      border: 1px solid rgba(140, 79, 39, 0.45);
+      border: 1px solid rgba(200, 90, 50, 0.4);
       border-radius: 5px;
       padding: 4px 6px;
-      background: rgba(251, 246, 241, 0.45);
+      background: rgba(245, 239, 230, 0.45);
     }
     body.modo-oscuro .bloque-precio-sub {
-      border-color: rgba(245, 235, 228, 0.25);
+      border-color: rgba(229, 169, 76, 0.25);
       background: rgba(255, 255, 255, 0.03);
     }
     .bloque-precio-sub-cab {
@@ -1201,7 +1242,7 @@
       font-size: 12.5px;
       line-height: 1.28;
       padding: 2.5px 0;
-      border-bottom: 1px dotted rgba(140, 79, 39, 0.28);
+      border-bottom: 1px dotted rgba(200, 90, 50, 0.28);
       min-width: 0;
     }
     .col-precio-items.expandida:not(.multi-subcols) .col-precio-item {
@@ -1420,9 +1461,7 @@
     .sidenav-backdrop { display: none; }
     .sidenav-movil { display: none; }
 
-    /* =======================================================================
-       SMARTPHONE VERSION (<= 760px): 2 COLUMNAS + BARRA INFERIOR VERDE
-       ======================================================================= */
+    /* SMARTPHONE VERSION (<= 760px) */
     @media screen and (max-width: 760px) {
       .sidebar-pc { display: none !important; }
       body {
@@ -1446,8 +1485,8 @@
       header { padding: 8px 10px; width: 100%; }
       .header-inner { gap: 8px; }
       .marca { flex-shrink: 1; min-width: 0; }
-      .marca-icono { width: 28px; height: 28px; font-size: 0.9rem; border-radius: 7px; }
-      header h1 { font-size: 0.9rem; overflow: hidden; text-overflow: ellipsis; }
+      .marca-icono { width: 32px; height: 32px; font-size: 0.9rem; border-radius: 50%; }
+      header h1 { font-size: 0.88rem; overflow: hidden; text-overflow: ellipsis; }
       header p { display: none; }
       .header-acciones { justify-content: flex-end; gap: 6px; flex-wrap: nowrap; flex-shrink: 0; }
       .header-acciones > .btn:not(.btn-menu-movil),
@@ -1478,9 +1517,9 @@
         left: 0;
         bottom: 0;
         width: min(260px, 78vw);
-        background: var(--superficie);
-        color: var(--texto);
-        border-right: 1px solid var(--borde);
+        background: var(--header-bg);
+        color: #F5EFE6;
+        border-right: 1px solid rgba(229, 169, 76, 0.35);
         box-shadow: 4px 0 18px rgba(0, 0, 0, 0.45);
         z-index: 60;
         transform: translateX(-100%);
@@ -1489,24 +1528,24 @@
         gap: 10px;
       }
       .sidenav-movil.abierto { transform: translateX(0); }
-      .sidenav-cabecera { padding-bottom: 10px; border-bottom: 1px solid var(--divisor-suave); }
-      .sidenav-titulo { font-weight: 800; font-size: 0.92rem; }
-      .sidenav-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+      .sidenav-cabecera { padding-bottom: 10px; border-bottom: 1px solid rgba(229, 169, 76, 0.25); }
+      .sidenav-titulo { font-weight: 800; font-size: 0.92rem; color: #F5EFE6; }
+      .sidenav-sub { font-size: 0.76rem; color: var(--dorado); margin-top: 2px; }
       .sidenav-grupo { display: flex; flex-direction: column; gap: 6px; }
       .sidenav-btn {
         width: 100%;
         text-align: left;
         padding: 9px 10px;
         border-radius: 8px;
-        border: 1px solid var(--borde);
-        background: var(--crema);
-        color: var(--texto);
+        border: 1px solid rgba(229, 169, 76, 0.28);
+        background: #241914;
+        color: #F5EFE6;
         font-size: 0.82rem;
         font-weight: 700;
         cursor: pointer;
       }
-      .sidenav-btn:hover { background: var(--crema-suave); }
-      .sidenav-salir { color: var(--rojo); }
+      .sidenav-btn:hover { background: rgba(229, 169, 76, 0.16); }
+      .sidenav-salir { color: #fca5a5; }
 
       .container { margin: 8px auto 14px auto; padding: 0 8px; width: 100%; max-width: 100%; }
       .card { padding: 10px; border-radius: 11px; margin-bottom: 10px; width: 100%; max-width: 100%; }
@@ -1526,7 +1565,6 @@
       .filtros input, .filtros select { padding: 6px 8px; font-size: 0.78rem; width: 100%; min-width: 0; max-width: 100%; border-radius: 8px; }
       .filtros .btn { padding: 5px 9px; font-size: 0.72rem; }
 
-      /* GRID DE 2 COLUMNAS EN SMARTPHONE */
       .catalogo-grid {
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -1552,7 +1590,6 @@
       .qty-rapidos { gap: 3px !important; margin-top: 5px !important; }
       .qty-chip-btn { padding: 3px 4px !important; font-size: 0.64rem !important; border-radius: 5px !important; }
 
-      /* CARRITO DESPLEGABLE EN SMARTPHONE */
       .rail-backdrop-movil {
         display: block;
         position: fixed;
@@ -1570,15 +1607,14 @@
       }
       .amazon-rail-cerrar-movil { display: inline-block; }
 
-      /* BARRA INFERIOR VERDE EN SMARTPHONE */
       .barra-inferior {
         display: block;
         position: fixed;
         bottom: 0;
         left: 0;
         right: 0;
-        background: var(--superficie);
-        border-top: 1px solid var(--borde);
+        background: var(--header-bg);
+        border-top: 1px solid rgba(229, 169, 76, 0.3);
         padding: 8px 10px;
         z-index: 40;
       }
@@ -1651,6 +1687,7 @@
       }
       .hoja-encabezado-centrado { padding-bottom: 5px !important; margin-bottom: 6px !important; font-size: 12px !important; line-height: 1.25 !important; }
       .hoja-titulo { font-size: 16px !important; }
+      .hoja-eslogan { font-size: 10.5px !important; color: #333 !important; }
       .columnas-por-precio { gap: 6px !important; flex: 1 1 auto !important; align-items: stretch !important; }
       .col-stack { height: 100% !important; gap: 6px !important; }
       .col-stack .col-precio { height: auto !important; flex: 0 0 auto !important; }
@@ -1680,9 +1717,9 @@
     }
   </style>
 </head>
-<body class="modo-oscuro sin-sesion">
+<body class="sin-sesion">
   <aside id="sidebar-pc" class="sidebar-pc" aria-label="Navegación lateral">
-    <div class="sidebar-logo" id="sidebar-logo">🍞</div>
+    <div class="sidebar-logo" id="sidebar-logo">🥖</div>
     <nav class="sidebar-nav">
       <button type="button" id="side-nav-pedido" class="sidebar-btn activo" onclick="mostrarVistaPedido()">
         <span class="ico">📝</span>
@@ -1713,15 +1750,15 @@
   <header>
     <div class="header-inner">
       <div class="marca">
-        <div class="marca-icono" id="marca-icono">🍞</div>
+        <div class="marca-icono" id="marca-icono">🥖</div>
         <div class="marca-texto">
-          <h1 id="titulo-header">Panadería "La tradicional"</h1>
-          <p id="subtitulo-header">Solicitud de pan</p>
+          <h1 id="titulo-header">La Clave — Expendio de Pan</h1>
+          <p id="subtitulo-header">Pan con sabor y buen tumbao</p>
         </div>
       </div>
       <div class="header-acciones">
         <button type="button" id="btn-menu-movil" class="btn btn-tema btn-menu-movil" onclick="alternarSidenavMovil()" aria-label="Abrir menú de navegación">☰ Menú</button>
-        <button type="button" id="btn-tema" class="btn btn-tema" onclick="alternarTema()">☀️ Claro</button>
+        <button type="button" id="btn-tema" class="btn btn-tema" onclick="alternarTema()">🌙 Oscuro</button>
         <button type="button" id="btn-instalar" class="btn btn-instalar" onclick="instalarApp()">📱 Instalar App</button>
         <div id="sesion-controles" class="oculto" style="display:flex; align-items:center; gap:6px; flex-wrap:nowrap;">
           <button type="button" id="btn-mis-pedidos" class="btn btn-tema" onclick="alternarMisPedidos()">📜 Mis Pedidos</button>
@@ -1737,8 +1774,8 @@
   <div id="sidenav-backdrop" class="sidenav-backdrop" onclick="cerrarSidenavMovil()"></div>
   <nav id="sidenav-movil" class="sidenav-movil" aria-label="Menú lateral móvil">
     <div class="sidenav-cabecera">
-      <div class="sidenav-titulo" id="sidenav-titulo-negocio">Panadería "La tradicional"</div>
-      <div id="sidenav-cliente" class="sidenav-sub">Acceso general</div>
+      <div class="sidenav-titulo" id="sidenav-titulo-negocio">La Clave — Expendio de Pan</div>
+      <div id="sidenav-cliente" class="sidenav-sub">Pan con sabor y buen tumbao</div>
     </div>
     <div id="sidenav-links-sesion" class="sidenav-grupo oculto">
       <button type="button" class="sidenav-btn" onclick="irDesdeSidenav('pedido')">🥖 Solicitud de pan</button>
@@ -1747,7 +1784,7 @@
       <button type="button" id="sidenav-btn-rail" class="sidenav-btn" onclick="irDesdeSidenav('rail')">🛒 Mostrar resumen</button>
     </div>
     <div class="sidenav-grupo">
-      <button type="button" id="sidenav-btn-tema" class="sidenav-btn" onclick="irDesdeSidenav('tema')">☀️ Cambiar a modo claro</button>
+      <button type="button" id="sidenav-btn-tema" class="sidenav-btn" onclick="irDesdeSidenav('tema')">🌙 Cambiar a modo oscuro</button>
       <button type="button" class="sidenav-btn" onclick="irDesdeSidenav('instalar')">📱 Instalar App</button>
       <button type="button" id="sidenav-btn-salir" class="sidenav-btn sidenav-salir oculto" onclick="irDesdeSidenav('salir')">🚪 Cerrar sesión</button>
     </div>
@@ -1787,6 +1824,11 @@
 
   <main class="container">
     <section id="vista-login" class="card login-card">
+      <div class="login-brand-hero">
+        <img id="login-logo-img" class="login-logo-img" src="logo-la-clave.jpg" alt="La Clave — Expendio de Pan" onerror="this.style.display='none'" />
+        <div style="font-size:1.1rem; font-weight:900; color:var(--texto);">La Clave — Expendio de Pan</div>
+        <div class="login-eslogan">“Pan con sabor y buen tumbao”</div>
+      </div>
       <div class="card-titulo">Acceso de Cliente</div>
       <p style="font-size:0.86rem; color:var(--muted); margin-bottom:14px;">
         Ingresa tu usuario y contraseña
@@ -2213,9 +2255,11 @@
 
   <script>
     const CONFIG = {
-      negocioNombre: 'Panadería "La tradicional"',
-      negocioSubtitulo: "Solicitud de pan",
-      negocioIcono: "🍞",
+      negocioNombre: "La Clave — Expendio de Pan",
+      negocioSubtitulo: "Pan con sabor y buen tumbao",
+      negocioEslogan: "Pan con sabor y buen tumbao",
+      negocioIcono: "🥖",
+      negocioLogo: "logo-la-clave.jpg",
       appsScriptUrl: "https://script.google.com/macros/s/AKfycbyqipMaXrWCbqWyhKBm60cfSkly01L98oEqXBKyA6huAjbbL32jbCgoC5Rm1oy_bfkZ/exec",
       whatsappTelefono: "5215577502721",
       monedaCodigo: "MXN",
@@ -2242,17 +2286,33 @@
     const DURACION_TOAST_MS = 3500;
 
     function aplicarConfiguracionMarca() {
-      document.title = CONFIG.negocioNombre + " — " + CONFIG.negocioSubtitulo;
+      document.title = CONFIG.negocioNombre + " | " + CONFIG.negocioEslogan;
       const h1 = document.getElementById("titulo-header");
       const sub = document.getElementById("subtitulo-header");
       const ico = document.getElementById("marca-icono");
       const sideLogo = document.getElementById("sidebar-logo");
       const sideTit = document.getElementById("sidenav-titulo-negocio");
+      const loginLogo = document.getElementById("login-logo-img");
+
       if (h1) h1.textContent = CONFIG.negocioNombre;
       if (sub) sub.textContent = CONFIG.negocioSubtitulo;
-      if (ico) ico.textContent = CONFIG.negocioIcono;
-      if (sideLogo) sideLogo.textContent = CONFIG.negocioIcono;
       if (sideTit) sideTit.textContent = CONFIG.negocioNombre;
+      if (loginLogo && CONFIG.negocioLogo) loginLogo.src = CONFIG.negocioLogo;
+
+      if (ico) {
+        if (CONFIG.negocioLogo) {
+          ico.innerHTML = '<img src="' + escapeHtml(CONFIG.negocioLogo) + '" alt="' + escapeHtml(CONFIG.negocioNombre) + '" onerror="this.parentNode.textContent=CONFIG.negocioIcono" />';
+        } else {
+          ico.textContent = CONFIG.negocioIcono;
+        }
+      }
+      if (sideLogo) {
+        if (CONFIG.negocioLogo) {
+          sideLogo.innerHTML = '<img src="' + escapeHtml(CONFIG.negocioLogo) + '" alt="' + escapeHtml(CONFIG.negocioNombre) + '" onerror="this.parentNode.textContent=CONFIG.negocioIcono" />';
+        } else {
+          sideLogo.textContent = CONFIG.negocioIcono;
+        }
+      }
     }
 
     function marcarSidebarActivo(clave) {
@@ -2505,7 +2565,7 @@
       if (btnDash) btnDash.classList.toggle("oculto", !(haySesion && estado.esAdmin));
       if (sidePanelBtn) sidePanelBtn.classList.toggle("oculto", !(haySesion && estado.esAdmin));
       if (subCli) {
-        subCli.textContent = haySesion ? (estado.cliente.nombre + " (" + estado.cliente.id + ")") : "Acceso general";
+        subCli.textContent = haySesion ? (estado.cliente.nombre + " (" + estado.cliente.id + ")") : CONFIG.negocioEslogan;
       }
       if (sideCliTag) {
         sideCliTag.textContent = haySesion ? (estado.cliente.id || estado.cliente.nombre) : "CLI";
@@ -2925,7 +2985,7 @@
       aplicarConfiguracionMarca();
 
       const temaGuardado = localStorage.getItem("panaderia_tema");
-      aplicarTema(temaGuardado ? temaGuardado === "oscuro" : true);
+      aplicarTema(temaGuardado ? temaGuardado === "oscuro" : false);
 
       try {
         const legalAceptado = localStorage.getItem(CLAVE_CONSENTIMIENTO_LEGAL) === "1";
@@ -4917,6 +4977,7 @@
       return '<div class="hoja-precios' + claseDensidad + '">' +
         '<div class="hoja-encabezado-centrado">' +
           '<div class="hoja-titulo">' + escapeHtml(CONFIG.negocioNombre.toUpperCase()) + '</div>' +
+          (CONFIG.negocioEslogan ? '<div class="hoja-eslogan">“' + escapeHtml(CONFIG.negocioEslogan) + '”</div>' : '') +
           '<div class="hoja-meta-linea">' +
             '<span>Cliente: ' + escapeHtml(cliActual ? cliActual.nombre : "") + '</span>' +
             '<span>Fecha: ' + fechaHoy + '</span>' +
@@ -4953,10 +5014,11 @@
 
       const lineas = [
         CONFIG.negocioNombre.toUpperCase(),
+        CONFIG.negocioEslogan ? ('"' + CONFIG.negocioEslogan + '"') : "",
         "Cliente: " + (cliActual ? cliActual.nombre : ""),
         "Fecha: " + fechaHoy + " | Folio: " + (ultimoFolioTicket || "VISTA PREVIA"),
         "----------------------------------------"
-      ];
+      ].filter(Boolean);
 
       if (columnas.length === 0) {
         lineas.push("Sin piezas seleccionadas");
@@ -5214,12 +5276,13 @@
 
         const lineas = [
           "*PEDIDO - " + CONFIG.negocioNombre.toUpperCase() + "*",
+          CONFIG.negocioEslogan ? ('"' + CONFIG.negocioEslogan + '"') : "",
           "Folio: *" + res.folio + "*",
           "Cliente: " + nombreClienteFinal,
           "Fecha: " + fechaEntrega,
           "Total piezas: *" + totalPiezasFinal + "*",
           "Total: *$" + totalMontoFinal.toFixed(2) + " " + CONFIG.monedaCodigo + "*"
-        ];
+        ].filter(Boolean);
         if (notas) lineas.push("Nota: " + notas);
         if (res.pdfUrl) {
           lineas.push("");
