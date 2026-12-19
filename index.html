@@ -1868,15 +1868,15 @@
       gap: 12px;
       padding: 12px;
       border-radius: 12px;
-      background: rgba(245, 239, 230, 0.03);
-      border: 1px solid rgba(229, 169, 76, 0.15);
+      background: var(--superficie-alt, rgba(245, 239, 230, 0.03));
+      border: 1px solid var(--borde, rgba(229, 169, 76, 0.15));
     }
     .inicio-c-tarjeta-ico {
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background: rgba(229, 169, 76, 0.12);
-      border: 1px solid rgba(229, 169, 76, 0.25);
+      background: var(--acento-suave, rgba(229, 169, 76, 0.12));
+      border: 1px solid var(--borde, rgba(229, 169, 76, 0.25));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1893,7 +1893,7 @@
     .inicio-c-tarjeta-folio {
       font-size: 0.92rem;
       font-weight: 800;
-      color: #F5EFE6;
+      color: var(--texto, #F5EFE6);
     }
     .inicio-c-tarjeta-meta {
       display: flex;
@@ -1907,8 +1907,8 @@
       display: inline-flex;
       padding: 2px 6px;
       border-radius: 4px;
-      background: rgba(245, 239, 230, 0.08);
-      color: rgba(245, 239, 230, 0.8);
+      background: var(--chip-bg, rgba(245, 239, 230, 0.08));
+      color: var(--texto-secundario, var(--texto, #F5EFE6));
       font-size: 0.68rem;
       font-weight: 600;
     }
@@ -1975,8 +1975,8 @@
       margin-top: 12px;
     }
     .hist-card {
-      background: rgba(245, 239, 230, 0.03);
-      border: 1px solid rgba(229, 169, 76, 0.16);
+      background: var(--superficie-alt, rgba(245, 239, 230, 0.03));
+      border: 1px solid var(--borde, rgba(229, 169, 76, 0.16));
       border-radius: 14px;
       padding: 14px;
       display: flex;
@@ -1992,7 +1992,7 @@
     .hist-card-folio {
       font-size: 0.98rem;
       font-weight: 800;
-      color: #F5EFE6;
+      color: var(--texto, #F5EFE6);
     }
     .hist-card-mid {
       display: flex;
@@ -2029,9 +2029,9 @@
       font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
-      border: 1px solid rgba(245, 239, 230, 0.14);
-      background: rgba(245, 239, 230, 0.06);
-      color: #F5EFE6;
+      border: 1px solid var(--borde, rgba(245, 239, 230, 0.14));
+      background: var(--chip-bg, rgba(245, 239, 230, 0.06));
+      color: var(--texto, #F5EFE6);
       text-decoration: none;
       white-space: nowrap;
     }
@@ -2046,10 +2046,7 @@
       pointer-events: none;
     }
     .hist-tarjetas-movil { display: none; }
-    @media (max-width: 768px) {
-      #cli-hist-tbody { display: none; }
-      #cli-hist-tbody,
-      #cli-hist-tbody tr { display: block; }
+    @media screen and (max-width: 760px) {
       .tabla-wrap:has(.hist-tarjetas-movil) table { display: none; }
       .hist-tarjetas-movil {
         display: flex;
@@ -2173,7 +2170,7 @@
   <main class="container">
     <section id="vista-login" class="card login-card">
       <div class="login-brand-hero">
-        <img id="login-logo-img" class="login-logo-img" src="logo-la-clave.jpg" alt="La Clave — Expendio de Pan" onerror="this.style.display='none'" />
+        <img id="login-logo-img" class="login-logo-img" src="logo-la-clave.jpg.jpeg" alt="La Clave — Expendio de Pan" onerror="this.style.display='none'" />
         <div style="font-size:1.1rem; font-weight:900; color:var(--texto);">La Clave — Expendio de Pan</div>
         <div class="login-eslogan">“Pan con sabor y buen tumbao”</div>
       </div>
@@ -3877,7 +3874,7 @@ function repetirPedidoDesdeInicio(folio) {
           if (typeof guardarBorrador === "function") guardarBorrador();
         }
         if (pedido.notas) {
-          const notaInput = document.getElementById("nota-pedido") || document.getElementById("input-nota");
+          const notaInput = document.getElementById("notas-pedido") || document.getElementById("nota-pedido") || document.getElementById("input-nota")
           if (notaInput) notaInput.value = pedido.notas;
         }
         mostrarVistaPedido();
@@ -4254,11 +4251,15 @@ function repetirPedidoDesdeInicio(folio) {
       }
 
       if (filtrados.length === 0) {
+        const hayFiltroActivo = Boolean(txt || estSel || rangoSel || fecSel);
+        const msgVacio = hayFiltroActivo
+          ? 'No hay pedidos que coincidan con los filtros aplicados. Pulsa "Limpiar" para ver todos.'
+          : 'No hay pedidos anteriores registrados para este cliente.';
         if (tbody) {
-          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:16px;">No hay pedidos anteriores registrados para este cliente.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:16px;">' + escapeHtml(msgVacio) + '</td></tr>';
         }
         if (tarjetasEl) {
-          tarjetasEl.innerHTML = '<div style="text-align:center; color:var(--muted); padding:16px; font-size:0.86rem;">No hay pedidos anteriores registrados para este cliente.</div>';
+          tarjetasEl.innerHTML = '<div style="text-align:center; color:var(--muted); padding:16px; font-size:0.86rem;">' + escapeHtml(msgVacio) + '</div>';
         }
         return;
       }
@@ -4303,7 +4304,7 @@ function repetirPedidoDesdeInicio(folio) {
             : '<span class="hist-btn deshabilitado">⬇ PDF</span>';
           const estActual = String(p.estatus || "Pendiente");
           const fechaDisplay = p.fechaRegistro || p.fechaEntregaISO || extraerFechaISO(p.fechaEntrega) || p.fechaEntrega || "—";
-          const pzs = Number(p.piezas || 0);
+          const pzs = Number(p.piezas || p.totalPiezas || 0);
 
           return '<div class="hist-card">' +
             '<div class="hist-card-top">' +
@@ -4326,7 +4327,7 @@ function repetirPedidoDesdeInicio(folio) {
         }).join("");
       }
 
-      const esMovil = window.matchMedia && window.matchMedia("(max-width: 768px)").matches;
+      const esMovil = window.matchMedia && window.matchMedia("(max-width: 760px)").matches;
       if (tablaEl) tablaEl.style.display = esMovil ? "none" : "";
       if (tarjetasEl) tarjetasEl.style.display = esMovil ? "flex" : "none";
     }
