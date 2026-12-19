@@ -1716,15 +1716,361 @@
       .hoja-nota-box { padding: 6px 9px !important; font-size: 12px !important; font-weight: 600 !important; }
       .hoja-nota-titulo { font-size: 11px !important; }
     }
+.inicio-hero {
+      background: linear-gradient(135deg, var(--header-bg) 0%, var(--header-bg-alt) 100%);
+      color: #F5EFE6;
+      border: 1px solid rgba(229, 169, 76, 0.35);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 6px 18px var(--sombra-card);
+    }
+    .inicio-hero-titulo { font-size: 1.35rem; font-weight: 900; line-height: 1.2; color: #F5EFE6; }
+    .inicio-hero-sub { font-size: 0.85rem; color: var(--dorado); margin-top: 4px; font-style: italic; }
+    .inicio-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .inicio-chip {
+      background: rgba(245, 239, 230, 0.08);
+      border: 1px solid rgba(229, 169, 76, 0.3);
+      color: #F5EFE6;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .inicio-grid-modulos {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media screen and (max-width: 1120px) { .inicio-grid-modulos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media screen and (max-width: 760px) { .inicio-grid-modulos { grid-template-columns: 1fr; } }
+    .inicio-modulo-card {
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 10px var(--sombra-card);
+    }
+    .inicio-modulo-card.destacada {
+      background: linear-gradient(160deg, var(--cafe) 0%, var(--cafe-oscuro) 100%);
+      color: #FFFDF9;
+      border-color: var(--dorado);
+    }
+    .inicio-modulo-card.destacada .inicio-modulo-desc,
+    .inicio-modulo-card.destacada .inicio-modulo-eyebrow { color: rgba(255, 253, 249, 0.9); }
+    .inicio-modulo-eyebrow { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; color: var(--muted); }
+    .inicio-modulo-ico { font-size: 1.5rem; line-height: 1; margin: 6px 0; }
+    .inicio-modulo-titulo { font-size: 1rem; font-weight: 900; margin-bottom: 4px; }
+    .inicio-modulo-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.35; }
+    .inicio-inferior-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; }
+    @media screen and (max-width: 900px) { .inicio-inferior-grid { grid-template-columns: 1fr; } }
+    .inicio-mov-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--crema);
+      border: 1px solid var(--divisor-suave);
+      font-size: 0.8rem;
+    }
+    .inicio-atajos-lista { display: flex; flex-direction: column; gap: 8px; }
+#inicio-movil-layout { display: none; }
+    #inicio-pc-layout { display: block; }
+
+    .inicio-c-hero {
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      background: linear-gradient(160deg, var(--header-bg) 0%, var(--header-bg-alt) 100%);
+      color: #F5EFE6;
+      border: 1px solid rgba(229, 169, 76, 0.35);
+      box-shadow: 0 8px 22px var(--sombra-card);
+    }
+    .inicio-c-saludo { font-size: 1.45rem; font-weight: 900; line-height: 1.15; }
+    .inicio-c-fecha { font-size: 0.88rem; color: rgba(245, 239, 230, 0.82); margin-top: 6px; }
+    .inicio-c-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(245, 239, 230, 0.08);
+      border: 1px solid rgba(229, 169, 76, 0.35);
+      color: #F5EFE6;
+    }
+    .inicio-c-destacada {
+      background: var(--superficie);
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px var(--sombra-card);
+    }
+    .inicio-c-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .inicio-c-folio {
+      font-size: 1.65rem;
+      font-weight: 900;
+      margin-top: 6px;
+      color: var(--texto);
+      letter-spacing: -0.02em;
+    }
+    .inicio-c-meta-fila {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .inicio-c-monto { font-size: 1.25rem; font-weight: 900; color: var(--dorado); white-space: nowrap; }
+    .inicio-c-submeta { font-size: 0.84rem; color: var(--muted); margin-top: 4px; }
+    .inicio-c-cta {
+      width: 100%;
+      margin-top: 16px;
+      min-height: 46px;
+      justify-content: center;
+      background: var(--dorado);
+      color: #1A1715;
+      font-weight: 900;
+    }
+    .inicio-c-actividad-titulo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .inicio-c-lista { display: flex; flex-direction: column; gap: 10px; }
+    .inicio-c-tarjeta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(245, 239, 230, 0.03);
+      border: 1px solid rgba(229, 169, 76, 0.15);
+    }
+    .inicio-c-tarjeta-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(229, 169, 76, 0.12);
+      border: 1px solid rgba(229, 169, 76, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .inicio-c-tarjeta-centro {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .inicio-c-tarjeta-folio {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #F5EFE6;
+    }
+    .inicio-c-tarjeta-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .inicio-c-tarjeta-piezas {
+      display: inline-flex;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(245, 239, 230, 0.08);
+      color: rgba(245, 239, 230, 0.8);
+      font-size: 0.68rem;
+      font-weight: 600;
+    }
+    .inicio-c-tarjeta-der {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .inicio-c-tarjeta-monto {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--dorado);
+    }
+
+    .dock-movil-inicio { display: none; }
+    @media screen and (max-width: 760px) {
+      #inicio-pc-layout { display: none; }
+      #inicio-movil-layout { display: block; }
+      body:not(.sin-sesion) .container { padding-bottom: 88px; }
+      body:not(.sin-sesion).con-rail-carrito .container { padding-bottom: 146px; }
+      body:not(.sin-sesion) .dock-movil-inicio {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 95;
+        background: var(--header-bg);
+        border-top: 1px solid rgba(229, 169, 76, 0.35);
+        padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      }
+      body.con-rail-carrito #barra-inferior:not(.oculto) {
+        bottom: 62px;
+        z-index: 94;
+      }
+      .dock-movil-btn {
+        background: transparent;
+        border: none;
+        color: rgba(245, 239, 230, 0.75);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        padding: 6px 2px;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+      .dock-movil-btn.activo {
+        color: var(--dorado);
+        background: rgba(229, 169, 76, 0.12);
+      }
+      .dock-movil-btn .ico { font-size: 1.15rem; line-height: 1; }
+    }
+/* Tarjetas de Historial (Móvil) */
+    .hist-lista-tarjetas {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .hist-card {
+      background: rgba(245, 239, 230, 0.03);
+      border: 1px solid rgba(229, 169, 76, 0.16);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hist-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .hist-card-folio {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #F5EFE6;
+    }
+    .hist-card-mid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+    .hist-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hist-card-total {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--dorado);
+    }
+    .hist-card-acciones {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr 1.1fr;
+      gap: 8px;
+      margin-top: 2px;
+    }
+    .hist-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 9px 6px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(245, 239, 230, 0.14);
+      background: rgba(245, 239, 230, 0.06);
+      color: #F5EFE6;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .hist-btn-repetir {
+      background: var(--dorado);
+      color: #1A1410;
+      border-color: var(--dorado);
+    }
+    .hist-btn:disabled,
+    .hist-btn.deshabilitado {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .hist-tarjetas-movil { display: none; }
+    @media (max-width: 768px) {
+      #cli-hist-tbody { display: none; }
+      #cli-hist-tbody,
+      #cli-hist-tbody tr { display: block; }
+      .tabla-wrap:has(.hist-tarjetas-movil) table { display: none; }
+      .hist-tarjetas-movil {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 8px;
+      }
+    }
   </style>
 </head>
 <body class="sin-sesion">
   <aside id="sidebar-pc" class="sidebar-pc" aria-label="Navegación lateral">
     <div class="sidebar-logo" id="sidebar-logo">🥖</div>
-    <nav class="sidebar-nav">
-      <button type="button" id="side-nav-pedido" class="sidebar-btn activo" onclick="mostrarVistaPedido()">
-        <span class="ico">📝</span>
-        <span>Pedido</span>
+   <nav class="sidebar-nav">
+      <button type="button" id="side-nav-inicio" class="sidebar-btn activo" onclick="mostrarVistaInicio()">
+        <span class="ico">🏠</span>
+        <span>Inicio</span>
+      </button>
+      <button type="button" id="side-nav-pedido" class="sidebar-btn" onclick="mostrarVistaPedido()">
+        <span class="ico">🥖</span>
+        <span>Hacer Pedido</span>
       </button>
       <button type="button" id="side-nav-historial" class="sidebar-btn" onclick="abrirMisPedidos()">
         <span class="ico">🕒</span>
@@ -1778,8 +2124,9 @@
       <div class="sidenav-titulo" id="sidenav-titulo-negocio">La Clave — Expendio de Pan</div>
       <div id="sidenav-cliente" class="sidenav-sub">Pan con sabor y buen tumbao</div>
     </div>
-    <div id="sidenav-links-sesion" class="sidenav-grupo oculto">
-      <button type="button" class="sidenav-btn" onclick="irDesdeSidenav('pedido')">🥖 Solicitud de pan</button>
+   <div id="sidenav-links-sesion" class="sidenav-grupo oculto">
+      <button type="button" class="sidenav-btn" onclick="irDesdeSidenav('inicio')">🏠 Inicio</button>
+      <button type="button" class="sidenav-btn" onclick="irDesdeSidenav('pedido')">🥖 Hacer Pedido</button>
       <button type="button" class="sidenav-btn" onclick="irDesdeSidenav('pedidos')">📜 Mis Pedidos</button>
       <button type="button" id="sidenav-btn-dash" class="sidenav-btn oculto" onclick="irDesdeSidenav('dashboard')">📊 Dashboard</button>
       <button type="button" id="sidenav-btn-rail" class="sidenav-btn" onclick="irDesdeSidenav('rail')">🛒 Mostrar resumen</button>
@@ -2130,8 +2477,113 @@
         </div>
       </div>
     </section>
+<section id="vista-inicio" class="oculto">
+      <div id="inicio-pc-layout">
+        <div class="inicio-hero">
+          <div>
+            <div id="inicio-pc-saludo" class="inicio-hero-titulo">¡Bienvenido de nuevo!</div>
+            <div class="inicio-hero-sub">La Clave — Expendio de Pan · “Pan con sabor y buen tumbao”</div>
+            <div class="inicio-chips">
+              <span id="inicio-pc-fecha-chip" class="inicio-chip">📅 —</span>
+              <span id="inicio-pc-sesion-chip" class="inicio-chip">👤 Sesión activa</span>
+              <span id="inicio-pc-borrador-chip" class="inicio-chip">🛒 Borrador: 0 pzs</span>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primario" onclick="mostrarVistaPedido()">🥖 Levantar Pedido</button>
+        </div>
 
-    <section id="vista-pedido" class="oculto">
+        <div class="inicio-grid-modulos">
+          <div class="inicio-modulo-card destacada">
+            <div>
+              <div class="inicio-modulo-eyebrow">Hacer Nuevo Pedido</div>
+              <div class="inicio-modulo-ico">🥖</div>
+              <div class="inicio-modulo-titulo">Levantar Pedido</div>
+              <div class="inicio-modulo-desc">Ver catálogo de pan, seleccionar piezas y enviar por WhatsApp.</div>
+            </div>
+            <button type="button" class="btn" style="background:var(--dorado); color:#1A1715; width:100%;" onclick="mostrarVistaPedido()">Iniciar Solicitud →</button>
+          </div>
+
+          <div class="inicio-modulo-card">
+            <div>
+              <div class="inicio-modulo-eyebrow">Mis Pedidos / Historial</div>
+              <div class="inicio-modulo-ico">🕒</div>
+              <div class="inicio-modulo-titulo">Historial de Pedidos</div>
+              <div class="inicio-modulo-desc">Revisar estatus, descargar tickets en PDF y repetir pedidos anteriores.</div>
+              <div id="inicio-pc-ultimo-folio" style="font-size:0.75rem; font-weight:800; color:var(--dorado); margin-top:8px;"></div>
+            </div>
+            <button type="button" class="btn btn-secundario" style="width:100%; justify-content:center;" onclick="abrirMisPedidos()">Ver Historial</button>
+          </div>
+
+          <div id="inicio-card-panel" class="inicio-modulo-card oculto">
+            <div>
+              <div class="inicio-modulo-eyebrow">Panel de Control (Admin)</div>
+              <div class="inicio-modulo-ico">📊</div>
+              <div class="inicio-modulo-titulo">Panel de Administración</div>
+              <div class="inicio-modulo-desc">Gestionar clientes, precios especiales, catálogo y ventas.</div>
+            </div>
+            <button type="button" class="btn btn-secundario" style="width:100%; justify-content:center;" onclick="alternarDashboard()">Ir al Panel</button>
+          </div>
+
+          <div class="inicio-modulo-card">
+            <div>
+              <div class="inicio-modulo-eyebrow">Estado del Negocio / Avisos</div>
+              <div class="inicio-modulo-ico">📢</div>
+              <div class="inicio-modulo-titulo">Avisos y Horarios</div>
+              <div class="inicio-modulo-desc">Pedidos listos para entrega del día. Revisa tu nota y precios vigentes antes de enviar.</div>
+            </div>
+            <button type="button" class="btn btn-secundario" style="width:100%; justify-content:center;" onclick="abrirTicketSimple()">Ver Ticket Actual</button>
+          </div>
+        </div>
+
+        <div class="inicio-inferior-grid">
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-titulo">
+              <span>Resumen Rápido</span>
+              <span style="font-size:0.75rem; color:var(--muted);">Últimos movimientos</span>
+            </div>
+            <div id="inicio-pc-movimientos" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+
+          <div class="card" style="margin-bottom:0;">
+            <div class="card-titulo"><span>Atajos rápidos</span></div>
+            <div class="inicio-atajos-lista">
+              <button type="button" class="btn btn-secundario" style="justify-content:flex-start;" onclick="abrirTicketSimple()">🧾 Ver Ticket Actual</button>
+              <button type="button" class="btn btn-secundario" style="justify-content:flex-start;" onclick="mostrarVistaPedido()">🥖 Ir a Hacer Pedido</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="inicio-movil-layout">
+        <div class="inicio-c-hero">
+          <div id="inicio-saludo" class="inicio-c-saludo">¡Hola, Sonk!</div>
+          <div id="inicio-fecha-texto" class="inicio-c-fecha">Sábado, 19 de diciembre de 2026</div>
+          <span id="inicio-sesion-chip" class="inicio-c-chip">👤 Sesión activa · CLI-002</span>
+        </div>
+
+        <div class="inicio-c-destacada">
+          <div class="inicio-c-eyebrow">Último pedido</div>
+          <div id="inicio-destacado-folio" class="inicio-c-folio">PED-1012-1520</div>
+          <div class="inicio-c-meta-fila">
+            <div id="inicio-destacado-monto" class="inicio-c-monto">$293.00 MXN</div>
+            <span id="inicio-destacado-badge" class="badge-estatus">Entregado</span>
+          </div>
+          <div id="inicio-destacado-submeta" class="inicio-c-submeta">Sin pedidos recientes aún</div>
+          <button type="button" id="inicio-destacado-btn" class="btn inicio-c-cta" onclick="abrirTicketSimple()">🥖 Repetir Pedido / Ver Ticket →</button>
+        </div>
+
+        <div class="card" style="margin-bottom:0; border-radius:16px;">
+          <div class="inicio-c-actividad-titulo">
+            <span class="card-titulo" style="margin:0; border:none; padding:0;">Actividad Reciente</span>
+            <span style="font-size:0.78rem; color:var(--muted);">Últimos movimientos</span>
+          </div>
+          <div id="inicio-movimientos" class="inicio-c-lista"></div>
+          <div style="text-align: center; margin-top: 14px;">
+            <button type="button" class="btn-enlace" style="color: var(--dorado); font-size: 0.82rem; font-weight: 700; background: transparent; border: none; cursor: pointer;" onclick="abrirMisPedidos()">Ver historial completo →</button>
+          </div>
+        </div>
+      </div>
+    </section>    <section id="vista-pedido" class="oculto">
       <div id="cola-pendiente-banner" class="cola-pendiente-banner oculto">
         <span id="cola-pendiente-texto">⚠️ Tienes 0 pedido(s) pendiente(s) por sincronizar.</span>
         <button type="button" id="btn-reintentar-cola" class="btn btn-primario btn-mini" onclick="procesarColaPendiente(false)">🔄 Reintentar envío ahora</button>
@@ -2316,8 +2768,9 @@
       }
     }
 
-    function marcarSidebarActivo(clave) {
+   function marcarSidebarActivo(clave) {
       const mapa = {
+        inicio: "side-nav-inicio",
         pedido: "side-nav-pedido",
         historial: "side-nav-historial",
         panel: "side-nav-panel"
@@ -2574,19 +3027,16 @@
       actualizarEstadoVisualRail();
     }
 
-    function irDesdeSidenav(accion) {
+   function irDesdeSidenav(accion) {
       cerrarSidenavMovil();
-      if (accion === "pedido") mostrarVistaPedido();
+      if (accion === "inicio") mostrarVistaInicio();
+      else if (accion === "pedido") mostrarVistaPedido();
       else if (accion === "pedidos") abrirMisPedidos();
       else if (accion === "dashboard") alternarDashboard();
       else if (accion === "rail") {
-        if (document.getElementById("vista-pedido").classList.contains("oculto")) {
-          mostrarVistaPedido();
-          document.body.classList.remove("rail-oculto");
-          actualizarEstadoVisualRail();
-        } else {
-          alternarRail();
-        }
+        mostrarVistaPedido();
+        document.body.classList.remove("rail-oculto");
+        actualizarEstadoVisualRail();
       }
       else if (accion === "tema") alternarTema();
       else if (accion === "instalar") instalarApp();
@@ -3384,19 +3834,211 @@
       }
     }
 
+    function marcarDockMovilActivo(clave) {
+      const mapa = {
+        inicio: "dock-btn-inicio",
+        pedido: "dock-btn-pedido",
+        historial: "dock-btn-historial"
+      };
+      Object.keys(mapa).forEach(function(k) {
+        const el = document.getElementById(mapa[k]);
+        if (el) el.classList.toggle("activo", k === clave);
+      });
+    }
+function repetirPedidoDesdeInicio(folio) {
+      const pedidos = obtenerPedidosDeClienteActivo() || [];
+      const pedido = pedidos.find(function(p) { return p.folio === folio; }) || pedidos[0];
+      if (!pedido) {
+        abrirTicketSimple();
+        return;
+      }
+
+      let items = pedido.items || pedido.productos || pedido.detalle || [];
+      if (typeof items === "string") {
+        try { items = JSON.parse(items); } catch (e) { items = []; }
+      }
+
+      const nuevasCantidades = {};
+      if (Array.isArray(items) && items.length > 0) {
+        items.forEach(function(item) {
+          const codigo = item.codigo || item.id || item.clave || item.cod;
+          const cant = Number(item.qty || item.cantidad || item.piezas || item.cant || 0);
+          if (codigo && cant > 0) {
+            nuevasCantidades[codigo] = (nuevasCantidades[codigo] || 0) + cant;
+          }
+        });
+      }
+
+     if (Object.keys(nuevasCantidades).length > 0) {
+        if (typeof cargarPedidoAlCarrito === "function") {
+          cargarPedidoAlCarrito(pedido.folio);
+        } else {
+          estado.cantidades = nuevasCantidades;
+          if (typeof guardarBorrador === "function") guardarBorrador();
+        }
+        if (pedido.notas) {
+          const notaInput = document.getElementById("nota-pedido") || document.getElementById("input-nota");
+          if (notaInput) notaInput.value = pedido.notas;
+        }
+        mostrarVistaPedido();
+        if (typeof renderCatalogo === "function") renderCatalogo();
+        if (typeof actualizarTotales === "function") actualizarTotales();
+        return;
+      }
+
+      mostrarVistaPedido();
+      if (typeof mostrarToast === "function") {
+        mostrarToast("Este pedido no guarda el desglose de piezas; se abrió el catálogo.");
+      }
+    }    function renderVistaInicio() {
+      const cli = estado.clientePedido || estado.cliente;
+      const pedidos = obtenerPedidosDeClienteActivo() || [];
+      const hoyStr = new Date().toLocaleDateString("es-MX", { weekday: "long", day: "2-digit", month: "long", year: "numeric" });
+      const hoyFmt = hoyStr.charAt(0).toUpperCase() + hoyStr.slice(1);
+
+      const pcSaludo = document.getElementById("inicio-pc-saludo");
+      const pcFecha = document.getElementById("inicio-pc-fecha-chip");
+      const pcSesion = document.getElementById("inicio-pc-sesion-chip");
+      const pcBorrador = document.getElementById("inicio-pc-borrador-chip");
+      const pcCardPanel = document.getElementById("inicio-card-panel");
+      const pcUltFolio = document.getElementById("inicio-pc-ultimo-folio");
+      const pcMov = document.getElementById("inicio-pc-movimientos");
+
+      if (pcSaludo && cli) pcSaludo.textContent = "¡Bienvenido de nuevo, " + cli.nombre + "!";
+      if (pcFecha) pcFecha.textContent = "📅 " + hoyFmt;
+      if (pcSesion && cli) pcSesion.textContent = "👤 Sesión activa · " + (cli.id || estado.usuario);
+      const pzsBorrador = Object.keys(estado.cantidades || {}).reduce(function(acc, cod) { return acc + Number(estado.cantidades[cod] || 0); }, 0);
+      if (pcBorrador) pcBorrador.textContent = "🛒 Borrador: " + pzsBorrador + (pzsBorrador === 1 ? " pieza" : " piezas");
+      if (pcCardPanel) pcCardPanel.classList.toggle("oculto", !estado.esAdmin);
+      if (pcUltFolio) pcUltFolio.textContent = pedidos.length > 0 ? ("Último pedido: " + pedidos[0].folio) : "Sin pedidos recientes aún";
+
+      if (pcMov) {
+        if (pedidos.length === 0) {
+          pcMov.innerHTML = '<div style="color:var(--muted); font-size:0.82rem; padding:8px 0;">Aún no hay movimientos registrados. Usa <strong>Levantar Pedido</strong> para crear tu primera solicitud.</div>';
+        } else {
+          pcMov.innerHTML = pedidos.slice(0, 3).map(function(p) {
+            const est = String(p.estatus || "Pendiente");
+            return '<div class="inicio-mov-item"><div><strong>' + escapeHtml(p.folio) + '</strong> · <span style="color:var(--muted);">' + escapeHtml(p.fechaEntregaISO || extraerFechaISO(p.fechaEntrega) || p.fechaEntrega || "") + '</span></div><div style="display:flex; align-items:center; gap:8px;"><strong>' + moneda(p.total || 0) + '</strong><span class="badge-estatus ' + claseEstatus(est) + '">' + escapeHtml(est) + '</span></div></div>';
+          }).join("");
+        }
+      }
+
+      const saludoEl = document.getElementById("inicio-saludo");
+      const fechaEl = document.getElementById("inicio-fecha-texto");
+      const sesionChip = document.getElementById("inicio-sesion-chip");
+      const folioEl = document.getElementById("inicio-destacado-folio");
+      const montoEl = document.getElementById("inicio-destacado-monto");
+      const badgeEl = document.getElementById("inicio-destacado-badge");
+      const submetaEl = document.getElementById("inicio-destacado-submeta");
+      const ctaEl = document.getElementById("inicio-destacado-btn");
+      const movEl = document.getElementById("inicio-movimientos");
+
+      if (saludoEl && cli) saludoEl.textContent = "¡Hola, " + cli.nombre + "!";
+      if (fechaEl) fechaEl.textContent = hoyFmt;
+      if (sesionChip && cli) sesionChip.textContent = "👤 Sesión activa · " + (cli.id || estado.usuario);
+
+      if (pedidos.length > 0) {
+        const ult = pedidos[0];
+        const est = String(ult.estatus || "Pendiente");
+        const fechaUlt = ult.fechaEntregaISO || extraerFechaISO(ult.fechaEntrega) || ult.fechaEntrega || "";
+        const piezasUlt = Number(ult.totalPiezas || ult.piezas || 0);
+        if (folioEl) folioEl.textContent = ult.folio || "—";
+        if (montoEl) montoEl.textContent = moneda(ult.total || 0);
+        if (badgeEl) {
+          badgeEl.textContent = est;
+          badgeEl.className = "badge-estatus " + claseEstatus(est);
+        }
+        if (submetaEl) submetaEl.textContent = fechaUlt + (piezasUlt ? (" · " + piezasUlt + " piezas") : "");
+       if (ctaEl) {
+          ctaEl.textContent = "🥖 Repetir Pedido / Ver Ticket →";
+          ctaEl.onclick = function() {
+            if (typeof repetirPedido === "function" && ult.folio) repetirPedido(ult.folio);
+            else repetirPedidoDesdeInicio(ult.folio);
+          };
+        }
+      } else {
+        if (folioEl) folioEl.textContent = "Sin pedidos";
+        if (montoEl) montoEl.textContent = moneda(0);
+        if (badgeEl) { badgeEl.textContent = "Listo"; badgeEl.className = "badge-estatus"; }
+        if (submetaEl) submetaEl.textContent = "Aún no hay movimientos registrados.";
+        if (ctaEl) { ctaEl.textContent = "🥖 Levantar Primer Pedido →"; ctaEl.onclick = mostrarVistaPedido; }
+      }
+
+     if (movEl) {
+        if (pedidos.length === 0) {
+          movEl.innerHTML = '<div style="color:var(--muted); font-size:0.84rem; padding:8px 0;">Usa el botón principal para crear tu primera solicitud.</div>';
+        } else {
+          movEl.innerHTML = pedidos.slice(0, 3).map(function(p) {
+            const est = String(p.estatus || "Pendiente");
+            const fechaRaw = p.fechaEntregaISO || extraerFechaISO(p.fechaEntrega) || p.fechaEntrega || "";
+            let fechaFmt = fechaRaw;
+            if (fechaRaw.includes("-")) {
+              const partes = fechaRaw.split("-");
+              if (partes.length === 3) {
+                const meses = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+                const mesIdx = parseInt(partes[1], 10) - 1;
+                if (mesIdx >= 0 && mesIdx < 12) {
+                  fechaFmt = parseInt(partes[2], 10) + " " + meses[mesIdx];
+                }
+              }
+            }
+            const pzs = Number(p.totalPiezas || p.piezas || 0);
+            const icono = est.toLowerCase().includes("entreg") ? "🥖" : "🕒";
+
+            return '<div class="inicio-c-tarjeta">' +
+              '<div class="inicio-c-tarjeta-ico">' + icono + '</div>' +
+              '<div class="inicio-c-tarjeta-centro">' +
+                '<span class="inicio-c-tarjeta-folio">' + escapeHtml(p.folio) + '</span>' +
+                '<div class="inicio-c-tarjeta-meta">' +
+                  '<span>' + escapeHtml(fechaFmt) + '</span>' +
+                  '<span>·</span>' +
+                  '<span class="inicio-c-tarjeta-piezas">' + pzs + ' pzs</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="inicio-c-tarjeta-der">' +
+                '<span class="inicio-c-tarjeta-monto">' + moneda(p.total || 0) + '</span>' +
+                '<span class="badge-estatus ' + claseEstatus(est) + '">' + escapeHtml(est) + '</span>' +
+              '</div>' +
+            '</div>';
+          }).join("");
+        }
+      }
+    }
+
+    function mostrarVistaInicio() {
+      pedidoInspeccionado = null;
+      marcarSidebarActivo("inicio");
+      marcarDockMovilActivo("inicio");
+      document.getElementById("subtitulo-header").textContent = CONFIG.negocioSubtitulo;
+      document.getElementById("btn-dashboard").textContent = "📊 Dashboard";
+      document.getElementById("btn-mis-pedidos").textContent = "📜 Mis Pedidos";
+      document.getElementById("vista-pedido").classList.add("oculto");
+      document.getElementById("vista-mis-pedidos").classList.add("oculto");
+      document.getElementById("vista-dashboard").classList.add("oculto");
+      document.getElementById("vista-inicio").classList.remove("oculto");
+      document.getElementById("btn-toggle-rail").classList.add("oculto");
+      document.getElementById("barra-inferior").classList.add("oculto");
+      document.body.classList.add("sin-rail", "en-inicio-movil");
+      document.body.classList.remove("con-rail-carrito");
+      renderVistaInicio();
+    }
     function mostrarVistaPedido() {
       pedidoInspeccionado = null;
       marcarSidebarActivo("pedido");
       document.getElementById("subtitulo-header").textContent = CONFIG.negocioSubtitulo;
       document.getElementById("btn-dashboard").textContent = "📊 Dashboard";
       document.getElementById("btn-mis-pedidos").textContent = "📜 Mis Pedidos";
+      document.getElementById("vista-inicio").classList.add("oculto");
       document.getElementById("vista-dashboard").classList.add("oculto");
       document.getElementById("vista-mis-pedidos").classList.add("oculto");
       document.getElementById("vista-pedido").classList.remove("oculto");
       document.getElementById("btn-toggle-rail").classList.remove("oculto");
       document.getElementById("barra-inferior").classList.remove("oculto");
       document.body.classList.remove("sin-rail");
-      document.body.classList.add("con-rail-carrito");
+     document.body.classList.remove("en-inicio-movil");
+  document.body.classList.add("con-rail-carrito");
+  marcarDockMovilActivo("pedido");
+      if (window.innerWidth <= 760) document.body.classList.add("rail-oculto");
       actualizarEstadoVisualRail();
       actualizarBannerColaPendiente();
       actualizarTotales();
@@ -3414,11 +4056,16 @@
       if (estado.esAdmin) {
         document.getElementById("btn-dashboard").textContent = "📊 Dashboard";
       }
+      document.getElementById("vista-inicio").classList.add("oculto");
+      document.getElementById("vista-dashboard").classList.add("oculto");
+      document.getElementById("vista-pedido").classList.add("oculto");
       document.getElementById("vista-dashboard").classList.add("oculto");
       document.getElementById("vista-pedido").classList.add("oculto");
       document.getElementById("btn-toggle-rail").classList.add("oculto");
       document.getElementById("barra-inferior").classList.add("oculto");
-      document.body.classList.add("sin-rail");
+      document.body.classList.remove("en-inicio-movil");
+  document.body.classList.add("sin-rail");
+  marcarDockMovilActivo("historial");
       document.getElementById("vista-mis-pedidos").classList.remove("oculto");
       renderMisPedidos();
       refrescarMisPedidos(true);
@@ -3597,39 +4244,91 @@
       });
 
       const tbody = document.getElementById("cli-hist-tbody");
+      const tablaEl = tbody ? tbody.closest("table") : null;
+      let tarjetasEl = document.getElementById("cli-hist-tarjetas");
+      if (!tarjetasEl && tablaEl && tablaEl.parentNode) {
+        tarjetasEl = document.createElement("div");
+        tarjetasEl.id = "cli-hist-tarjetas";
+        tarjetasEl.className = "hist-lista-tarjetas hist-tarjetas-movil";
+        tablaEl.parentNode.insertBefore(tarjetasEl, tablaEl.nextSibling);
+      }
+
       if (filtrados.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:16px;">No hay pedidos anteriores registrados para este cliente.</td></tr>';
+        if (tbody) {
+          tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:16px;">No hay pedidos anteriores registrados para este cliente.</td></tr>';
+        }
+        if (tarjetasEl) {
+          tarjetasEl.innerHTML = '<div style="text-align:center; color:var(--muted); padding:16px; font-size:0.86rem;">No hay pedidos anteriores registrados para este cliente.</div>';
+        }
         return;
       }
 
-      tbody.innerHTML = filtrados.map(function(p) {
-        const tienePdf = p.pdfUrl && String(p.pdfUrl).indexOf("http") === 0;
-        const pdfLink = tienePdf
-          ? '<a class="enlace-pdf" href="' + escapeHtml(p.pdfUrl) + '" target="_blank" rel="noopener">PDF</a>'
-          : "—";
-        const urlDescarga = tienePdf ? obtenerUrlDescargaDrive(p.pdfUrl) : "";
-        const btnDescargarHtml = tienePdf
-          ? '<a class="btn btn-secundario btn-mini" href="' + escapeHtml(urlDescarga) + '" download="' + escapeHtml((p.folio || "ticket") + ".pdf") + '" target="_blank" rel="noopener" title="Descargar PDF">⬇ Descargar</a>'
-          : "";
-        const estActual = String(p.estatus || "Pendiente");
-        const regDisplay = p.fechaRegistro || p.fechaRegistroISO || "—";
-        const entDisplay = p.fechaEntregaISO || extraerFechaISO(p.fechaEntrega) || p.fechaEntrega || "—";
+      if (tbody) {
+        tbody.innerHTML = filtrados.map(function(p) {
+          const tienePdf = p.pdfUrl && String(p.pdfUrl).indexOf("http") === 0;
+          const pdfLink = tienePdf
+            ? '<a class="enlace-pdf" href="' + escapeHtml(p.pdfUrl) + '" target="_blank" rel="noopener">PDF</a>'
+            : "—";
+          const urlDescarga = tienePdf ? obtenerUrlDescargaDrive(p.pdfUrl) : "";
+          const btnDescargarHtml = tienePdf
+            ? '<a class="btn btn-secundario btn-mini" href="' + escapeHtml(urlDescarga) + '" download="' + escapeHtml((p.folio || "ticket") + ".pdf") + '" target="_blank" rel="noopener" title="Descargar PDF">⬇ Descargar</a>'
+            : "";
+          const estActual = String(p.estatus || "Pendiente");
+          const regDisplay = p.fechaRegistro || p.fechaRegistroISO || "—";
+          const entDisplay = p.fechaEntregaISO || extraerFechaISO(p.fechaEntrega) || p.fechaEntrega || "—";
 
-        return '<tr>' +
-          '<td><strong>' + escapeHtml(p.folio) + '</strong></td>' +
-          '<td>' + escapeHtml(regDisplay) + '</td>' +
-          '<td>' + escapeHtml(entDisplay) + '</td>' +
-          '<td class="num-der">' + Number(p.piezas || 0) + '</td>' +
-          '<td class="num-der"><strong>' + moneda(p.total || 0) + '</strong></td>' +
-          '<td><span class="badge-estatus ' + claseEstatus(estActual) + '">' + escapeHtml(estActual) + '</span></td>' +
-          '<td>' + pdfLink + '</td>' +
-          '<td style="display:flex; gap:5px; align-items:center;">' +
-            '<button type="button" class="btn btn-primario btn-mini" onclick="cargarPedidoAlCarrito(\'' + escapeHtml(p.folio) + '\', false)" title="Repetir este pedido con precios actuales">🔁 Repetir</button>' +
-            '<button type="button" class="btn btn-secundario btn-mini" onclick="verTicketCliente(\'' + escapeHtml(p.folio) + '\')">🧾 Ticket</button>' +
-            btnDescargarHtml +
-          '</td>' +
-        '</tr>';
-      }).join("");
+          return '<tr>' +
+            '<td><strong>' + escapeHtml(p.folio) + '</strong></td>' +
+            '<td>' + escapeHtml(regDisplay) + '</td>' +
+            '<td>' + escapeHtml(entDisplay) + '</td>' +
+            '<td class="num-der">' + Number(p.piezas || 0) + '</td>' +
+            '<td class="num-der"><strong>' + moneda(p.total || 0) + '</strong></td>' +
+            '<td><span class="badge-estatus ' + claseEstatus(estActual) + '">' + escapeHtml(estActual) + '</span></td>' +
+            '<td>' + pdfLink + '</td>' +
+            '<td style="display:flex; gap:5px; align-items:center;">' +
+              '<button type="button" class="btn btn-primario btn-mini" onclick="cargarPedidoAlCarrito(\'' + escapeHtml(p.folio) + '\', false)" title="Repetir este pedido con precios actuales">🔁 Repetir</button>' +
+              '<button type="button" class="btn btn-secundario btn-mini" onclick="verTicketCliente(\'' + escapeHtml(p.folio) + '\')">🧾 Ticket</button>' +
+              btnDescargarHtml +
+            '</td>' +
+          '</tr>';
+        }).join("");
+      }
+
+      if (tarjetasEl) {
+        tarjetasEl.innerHTML = filtrados.map(function(p) {
+          const tienePdf = p.pdfUrl && String(p.pdfUrl).indexOf("http") === 0;
+          const urlDescarga = tienePdf ? obtenerUrlDescargaDrive(p.pdfUrl) : "";
+          const pdfBtn = tienePdf
+            ? '<a class="hist-btn" href="' + escapeHtml(urlDescarga) + '" download="' + escapeHtml((p.folio || "ticket") + ".pdf") + '" target="_blank" rel="noopener">⬇ PDF</a>'
+            : '<span class="hist-btn deshabilitado">⬇ PDF</span>';
+          const estActual = String(p.estatus || "Pendiente");
+          const fechaDisplay = p.fechaRegistro || p.fechaEntregaISO || extraerFechaISO(p.fechaEntrega) || p.fechaEntrega || "—";
+          const pzs = Number(p.piezas || 0);
+
+          return '<div class="hist-card">' +
+            '<div class="hist-card-top">' +
+              '<span class="hist-card-folio">' + escapeHtml(p.folio) + '</span>' +
+              '<span class="badge-estatus ' + claseEstatus(estActual) + '">' + escapeHtml(estActual) + '</span>' +
+            '</div>' +
+            '<div class="hist-card-mid">' +
+              '<div class="hist-card-meta">' +
+                '<span>📅 ' + escapeHtml(fechaDisplay) + '</span>' +
+                '<span>🥖 ' + pzs + ' pzs</span>' +
+              '</div>' +
+              '<span class="hist-card-total">' + moneda(p.total || 0) + '</span>' +
+            '</div>' +
+            '<div class="hist-card-acciones">' +
+              '<button type="button" class="hist-btn hist-btn-repetir" onclick="cargarPedidoAlCarrito(\'' + escapeHtml(p.folio) + '\', false)">🔁 Repetir</button>' +
+              '<button type="button" class="hist-btn" onclick="verTicketCliente(\'' + escapeHtml(p.folio) + '\')">🧾 Ticket</button>' +
+              pdfBtn +
+            '</div>' +
+          '</div>';
+        }).join("");
+      }
+
+      const esMovil = window.matchMedia && window.matchMedia("(max-width: 768px)").matches;
+      if (tablaEl) tablaEl.style.display = esMovil ? "none" : "";
+      if (tarjetasEl) tarjetasEl.style.display = esMovil ? "flex" : "none";
     }
 
     function verTicketCliente(folio) {
@@ -3676,11 +4375,16 @@
         document.getElementById("subtitulo-header").textContent = "Panel de Administración";
         document.getElementById("btn-dashboard").textContent = "🥖 Pedidos";
         document.getElementById("btn-mis-pedidos").textContent = "📜 Mis Pedidos";
+        document.getElementById("vista-inicio").classList.add("oculto");
+        document.getElementById("vista-pedido").classList.add("oculto");
+        document.getElementById("vista-mis-pedidos").classList.add("oculto");
         document.getElementById("vista-pedido").classList.add("oculto");
         document.getElementById("vista-mis-pedidos").classList.add("oculto");
         document.getElementById("btn-toggle-rail").classList.add("oculto");
         document.getElementById("barra-inferior").classList.add("oculto");
+        document.body.classList.remove("en-inicio-movil");
         document.body.classList.add("sin-rail");
+        marcarDockMovilActivo("");
         document.getElementById("vista-dashboard").classList.remove("oculto");
         renderDashboard();
         refrescarDashboard(true);
@@ -4393,42 +5097,36 @@
       const activoId = estado.clientePedido.id;
       estado.catalogo = obtenerCatalogoDeCliente(activoId);
 
-      document.body.classList.remove("sin-sesion", "sin-sidebar", "sin-rail");
-      document.body.classList.add("con-rail-carrito");
-      if (window.innerWidth <= 760) {
-        document.body.classList.add("rail-oculto");
-      }
-
+      document.body.classList.remove("sin-sesion", "sin-sidebar");
       document.getElementById("fecha-entrega").value = fechaHoyISO();
       poblarSelectorClientesAdmin();
       document.getElementById("nombre-cliente-header").textContent = estado.cliente.nombre;
       document.getElementById("notas-pedido").value = estado.notas || "";
       actualizarContadorNota();
-      document.getElementById("subtitulo-header").textContent = CONFIG.negocioSubtitulo;
-      document.getElementById("btn-dashboard").textContent = "📊 Dashboard";
-      document.getElementById("btn-mis-pedidos").textContent = "📜 Mis Pedidos";
-      marcarSidebarActivo("pedido");
 
       const btnDash = document.getElementById("btn-dashboard");
-      if (estado.esAdmin) btnDash.classList.remove("oculto");
-      else btnDash.classList.add("oculto");
+      const sidePanelBtn = document.getElementById("side-nav-panel");
+      const sideBtnDash = document.getElementById("sidenav-btn-dash");
+      if (estado.esAdmin) {
+        if (btnDash) btnDash.classList.remove("oculto");
+        if (sidePanelBtn) sidePanelBtn.classList.remove("oculto");
+        if (sideBtnDash) sideBtnDash.classList.remove("oculto");
+      } else {
+        if (btnDash) btnDash.classList.add("oculto");
+        if (sidePanelBtn) sidePanelBtn.classList.add("oculto");
+        if (sideBtnDash) sideBtnDash.classList.add("oculto");
+      }
 
       document.getElementById("vista-login").classList.add("oculto");
-      document.getElementById("vista-dashboard").classList.add("oculto");
-      document.getElementById("vista-mis-pedidos").classList.add("oculto");
       document.getElementById("sesion-controles").classList.remove("oculto");
-      document.getElementById("btn-toggle-rail").classList.remove("oculto");
-      document.getElementById("vista-pedido").classList.remove("oculto");
       document.getElementById("amazon-rail").classList.remove("oculto");
-      document.getElementById("barra-inferior").classList.remove("oculto");
 
-      actualizarBannerColaPendiente();
       poblarCategorias();
       renderCatalogo();
       actualizarTotales();
       sincronizarSidenavMovil();
+      mostrarVistaInicio();
     }
-
     function cerrarSesion() {
       ocultarToast();
       if (estado.usuario && estado.token) {
@@ -4443,6 +5141,8 @@
       document.getElementById("subtitulo-header").textContent = CONFIG.negocioSubtitulo;
       document.getElementById("btn-dashboard").classList.add("oculto");
       document.getElementById("sesion-controles").classList.add("oculto");
+      document.body.classList.remove("en-inicio-movil");
+      document.getElementById("vista-inicio").classList.add("oculto");
       document.getElementById("vista-dashboard").classList.add("oculto");
       document.getElementById("vista-mis-pedidos").classList.add("oculto");
       document.getElementById("vista-pedido").classList.add("oculto");
@@ -5336,5 +6036,23 @@
       navigator.serviceWorker.register("sw.js").catch(function() {});
     }
   </script>
+<nav id="dock-movil-inicio" class="dock-movil-inicio" aria-label="Navegación inferior">
+    <button type="button" id="dock-btn-inicio" class="dock-movil-btn activo" onclick="mostrarVistaInicio()">
+      <span class="ico">🏠</span>
+      <span>Inicio</span>
+    </button>
+    <button type="button" id="dock-btn-pedido" class="dock-movil-btn" onclick="mostrarVistaPedido()">
+      <span class="ico">🥖</span>
+      <span>Pedido</span>
+    </button>
+    <button type="button" id="dock-btn-historial" class="dock-movil-btn" onclick="abrirMisPedidos()">
+      <span class="ico">🕒</span>
+      <span>Historial</span>
+    </button>
+    <button type="button" id="dock-btn-ticket" class="dock-movil-btn" onclick="abrirTicketSimple()">
+      <span class="ico">🧾</span>
+      <span>Ticket</span>
+    </button>
+  </nav>
 </body>
 </html>
