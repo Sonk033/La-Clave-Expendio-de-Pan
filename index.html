@@ -59,7 +59,7 @@
       --header-texto: #F5EFE6;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -101,7 +101,9 @@
       box-shadow: 0 0 0 3px rgba(229, 169, 76, 0.25);
     }
 
-    /* BARRA LATERAL IZQUIERDA (PC) */
+   /* ============================================================
+       EXCLUSIVO PC (> 760px) — Barra lateral izquierda
+       ============================================================ */
     .sidebar-pc {
       position: fixed;
       top: 0;
@@ -912,10 +914,11 @@
       color: var(--texto);
     }
 
-    /* PANEL LATERAL DERECHO: RESUMEN DEL PEDIDO (PC) */
+    /* ============================================================
+       EXCLUSIVO PC (> 760px) — Inspector / Resumen lateral derecho
+       ============================================================ */
     .rail-backdrop-movil { display: none; }
-    .amazon-rail {
-      position: fixed;
+    .amazon-rail {position: fixed;
       top: 0;
       right: 0;
       bottom: 0;
@@ -2085,8 +2088,327 @@
       }
       .dock-movil-btn .ico { font-size: 1.15rem; line-height: 1; }
     }
-/* Tarjetas de Historial (Móvil) */
-    .hist-lista-tarjetas {
+/* Campana de alertas de pendientes (solo visible en móvil/admin) */
+    .btn-campana-admin {
+      display: none;
+      position: relative;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 9px;
+      background: rgba(245, 239, 230, 0.08);
+      border: 1px solid rgba(229, 169, 76, 0.4);
+      color: #F5EFE6;
+      font-size: 1rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .campana-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #dc2626;
+      color: #fff;
+      font-size: 0.64rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+      border: 1.5px solid var(--header-bg);
+    }
+    .campana-badge.oculto { display: none !important; }
+    .badge-admin-movil,
+    .dash-subtitulo-movil,
+    .dash-tarjetas-movil { display: none; }
+
+    @media screen and (max-width: 760px) {
+      /* Encabezado limpio en móvil sin encimados */
+      header .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        min-width: 0;
+      }
+      header .marca {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+      }
+      header .marca-texto {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 0;
+        overflow: hidden;
+      }
+     header h1 {
+        font-size: 0.78rem;
+        line-height: 1.15;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+      }
+      .marca-subfila {
+        display: none;
+        align-items: center;
+        gap: 5px;
+        margin-top: 1px;
+        min-width: 0;
+        max-width: 100%;
+      }
+      body.en-admin-movil .marca-subfila {
+        display: flex;
+      }
+      body.en-admin-movil #subtitulo-header {
+        font-size: 0.66rem;
+        color: var(--dorado);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      body.en-admin-movil .badge-admin-movil {
+        display: inline-flex;
+        align-items: center;
+        flex-shrink: 0;
+        padding: 1px 6px;
+        border-radius: 999px;
+        font-size: 0.58rem;
+        font-weight: 900;
+        background: rgba(229, 169, 76, 0.18);
+        color: var(--dorado);
+        border: 1px solid rgba(229, 169, 76, 0.55);
+        letter-spacing: 0.04em;
+      }
+      header .header-acciones {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      body.sin-sesion .btn-campana-admin {
+        display: none !important;
+      }
+      body.en-admin-movil:not(.sin-sesion) .btn-campana-admin:not(.oculto) {
+        display: inline-flex !important;
+      }
+
+      /* Panel de Administración - cabecera, pestañas y subtítulo */
+      #vista-dashboard .card-titulo > span {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      #vista-dashboard .dash-subtitulo-movil {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      #vista-dashboard .admin-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+      #vista-dashboard .admin-tabs .btn {
+        padding: 7px 4px;
+        font-size: 0.7rem;
+        justify-content: center;
+      }
+
+      /* Opción 2: KPIs Estilo Ejecutivo (Ventas destacadas + 4 Mini tarjetas) */
+      #vista-dashboard .dash-kpis {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+        margin-bottom: 12px !important;
+      }
+      .dash-kpi-hero {
+        background: linear-gradient(145deg, #2A1D16 0%, #221711 100%);
+        border: 1px solid rgba(229, 169, 76, 0.45);
+        border-radius: 12px;
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+      .dash-kpi-hero-lbl {
+        font-size: 0.65rem;
+        font-weight: 800;
+        letter-spacing: 0.05em;
+        color: var(--dorado);
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .dash-kpi-hero-val {
+        font-size: 1.45rem;
+        font-weight: 900;
+        color: #FFFDF9;
+        line-height: 1.1;
+      }
+      .dash-kpi-hero-sub {
+        font-size: 0.72rem;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 2px;
+      }
+      .dash-kpis-mini-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 5px !important;
+      }
+      .dash-kpi-mini {
+        background: var(--crema);
+        border: 1px solid var(--borde);
+        border-radius: 8px;
+        padding: 6px 4px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+      }
+      .dash-kpi-mini-lbl {
+        font-size: 0.52rem;
+        font-weight: 700;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+      }
+      .dash-kpi-mini-val {
+        font-size: 0.78rem;
+        font-weight: 900;
+        color: var(--texto);
+      }
+
+      /* Filtros en Rejilla 2 columnas compacta (Opción 2) */
+      #admin-panel-pedidos .filtros {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 6px !important;
+        margin-bottom: 10px !important;
+      }
+      #admin-panel-pedidos .filtros input[type="search"] {
+        grid-column: span 2 !important;
+        padding: 8px 10px !important;
+        font-size: 0.8rem !important;
+      }
+      #admin-panel-pedidos .dash-atajos-bar {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 6px !important;
+        margin-bottom: 8px !important;
+      }
+      #admin-panel-pedidos .dash-atajos-bar .btn {
+        padding: 6px 8px !important;
+        font-size: 0.74rem !important;
+        justify-content: center !important;
+        border-radius: 8px !important;
+      }
+      #admin-panel-pedidos .filtros select,
+      #admin-panel-pedidos .filtros input[type="date"],
+      #admin-panel-pedidos .filtros .btn {
+        width: 100% !important;
+        padding: 7px 8px !important;
+        font-size: 0.74rem !important;
+        height: 34px !important;
+      }
+      #admin-panel-pedidos .filtros .btn-limpiar-dash {
+        grid-column: span 2 !important;
+        justify-content: center !important;
+      }
+
+      /* Ocultar tabla de pedidos en móvil y mostrar tarjetas */
+      #admin-panel-pedidos .tabla-wrap table {
+        display: none !important;
+      }
+      #admin-panel-pedidos .tabla-wrap {
+        border: none !important;
+        background: transparent !important;
+        overflow: visible !important;
+      }
+      .dash-tarjetas-movil {
+        display: flex !important;
+        flex-direction: column;
+        gap: 10px;
+      }
+.dash-card {
+        background: var(--crema);
+        border: 1px solid var(--borde);
+        border-left: 3px solid var(--dorado);
+        border-radius: 12px;
+        padding: 11px 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .dash-card-acciones {
+        padding-bottom: 2px;
+      }.dash-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .dash-card-folio {
+        font-size: 0.92rem;
+        font-weight: 900;
+        color: var(--texto);
+      }
+      .dash-card-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.73rem;
+        color: var(--muted);
+        flex-wrap: wrap;
+      }
+      .dash-card-mid {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .dash-card-total {
+        font-size: 0.96rem;
+        font-weight: 900;
+        color: var(--dorado);
+      }
+      .dash-card-acciones {
+        display: grid;
+        grid-template-columns: 1.1fr 0.85fr 0.8fr auto;
+        gap: 6px;
+        align-items: center;
+      }
+      .dash-card-acciones .btn,
+      .dash-card-acciones a.btn {
+        padding: 6px 5px;
+        font-size: 0.7rem;
+        justify-content: center;
+      }
+    }
+
+/* Tarjetas de Historial (Móvil) */    .hist-lista-tarjetas {
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -2215,10 +2537,17 @@
         <div class="marca-icono" id="marca-icono">🥖</div>
         <div class="marca-texto">
           <h1 id="titulo-header">La Clave — Expendio de Pan</h1>
-          <p id="subtitulo-header">Pan con sabor y buen tumbao</p>
+          <p class="marca-subfila">
+            <span id="subtitulo-header">Pan con sabor y buen tumbao</span>
+            <span id="badge-admin-movil" class="badge-admin-movil">ADMIN</span>
+          </p>
         </div>
       </div>
       <div class="header-acciones">
+        <button type="button" id="btn-campana-admin" class="btn-campana-admin oculto" onclick="irAPendientesDesdeCampana()" aria-label="Ver pedidos pendientes" title="Pedidos pendientes">
+          <span aria-hidden="true">🔔</span>
+          <span id="campana-badge" class="campana-badge oculto">0</span>
+        </button>
         <button type="button" id="btn-menu-movil" class="btn btn-tema btn-menu-movil" onclick="alternarSidenavMovil()" aria-label="Abrir menú de navegación">☰ Menú</button>
         <button type="button" id="btn-tema" class="btn btn-tema" onclick="alternarTema()">🌙 Oscuro</button>
         <button type="button" id="btn-instalar" class="btn btn-instalar" onclick="instalarApp()">📱 Instalar App</button>
@@ -2379,8 +2708,8 @@
     <section id="vista-dashboard" class="oculto">
       <div class="card">
         <div class="admin-sticky-top">
-          <div class="card-titulo">
-            <span>Panel de Administración</span>
+         <div class="card-titulo">
+            <span>Panel de Administración<small id="dash-subtitulo-movil" class="dash-subtitulo-movil">Monitoreo en tiempo real · 0 pedidos</small></span>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" id="btn-exportar-csv" class="btn btn-secundario" onclick="exportarPedidosCsvAdmin()">📥 Exportar CSV</button>
               <button type="button" class="btn btn-secundario" onclick="refrescarDashboard()">🔄 Actualizar</button>
@@ -2478,6 +2807,7 @@
             </div>
           </div>
 
+
           <div class="dash-atajos-bar">
             <button type="button" id="btn-atajo-hoy" class="btn btn-secundario btn-chip-filtro" onclick="toggleAtajoDashHoy()">📅 Hoy</button>
             <button type="button" id="btn-atajo-pendientes" class="btn btn-secundario btn-chip-filtro" onclick="toggleAtajoDashPendientes()">⏳ Pendientes</button>
@@ -2502,7 +2832,7 @@
               <option value="mes">Este mes</option>
             </select>
             <input type="date" id="dash-filtro-fecha" onchange="renderDashboard()" title="Fecha exacta" />
-            <button type="button" class="btn btn-secundario" onclick="limpiarFiltrosDash()">Limpiar</button>
+            <button type="button" class="btn btn-secundario btn-limpiar-dash" onclick="limpiarFiltrosDash()">✕ Limpiar filtros</button>
           </div>
 
           <div class="tabla-wrap">
@@ -2520,8 +2850,9 @@
                   <th>Acciones</th>
                 </tr>
               </thead>
-              <tbody id="dash-tbody"></tbody>
+             <tbody id="dash-tbody"></tbody>
             </table>
+            <div id="dash-tarjetas-movil" class="dash-tarjetas-movil"></div>
           </div>
         </div>
 
@@ -3997,8 +4328,8 @@ function repetirPedidoDesdeInicio(folio) {
           estado.cantidades = nuevasCantidades;
           if (typeof guardarBorrador === "function") guardarBorrador();
         }
-        if (pedido.notas) {
-          const notaInput = document.getElementById("notas-pedido") || document.getElementById("nota-pedido") || document.getElementById("input-nota")
+       if (pedido.notas) {
+          const notaInput = document.getElementById("notas-pedido") || document.getElementById("nota-pedido") || document.getElementById("input-nota");
           if (notaInput) notaInput.value = pedido.notas;
         }
         mostrarVistaPedido();
@@ -4070,11 +4401,10 @@ function repetirPedidoDesdeInicio(folio) {
           badgeEl.className = "badge-estatus " + claseEstatus(est);
         }
         if (submetaEl) submetaEl.textContent = fechaUlt + (piezasUlt ? (" · " + piezasUlt + " piezas") : "");
-       if (ctaEl) {
+      if (ctaEl) {
           ctaEl.textContent = "🥖 Repetir Pedido / Ver Ticket →";
           ctaEl.onclick = function() {
-            if (typeof repetirPedido === "function" && ult.folio) repetirPedido(ult.folio);
-            else repetirPedidoDesdeInicio(ult.folio);
+            repetirPedidoDesdeInicio(ult.folio);
           };
         }
       } else {
@@ -4140,7 +4470,7 @@ function repetirPedidoDesdeInicio(folio) {
       document.getElementById("btn-toggle-rail").classList.add("oculto");
       document.getElementById("barra-inferior").classList.add("oculto");
       document.body.classList.add("sin-rail", "en-inicio-movil");
-      document.body.classList.remove("con-rail-carrito");
+      document.body.classList.remove("con-rail-carrito", "en-admin-movil");
       renderVistaInicio();
     }
     function mostrarVistaPedido() {
@@ -4156,9 +4486,9 @@ function repetirPedidoDesdeInicio(folio) {
       document.getElementById("btn-toggle-rail").classList.remove("oculto");
       document.getElementById("barra-inferior").classList.remove("oculto");
       document.body.classList.remove("sin-rail");
-     document.body.classList.remove("en-inicio-movil");
-  document.body.classList.add("con-rail-carrito");
-  marcarDockMovilActivo("pedido");
+      document.body.classList.remove("en-inicio-movil", "en-admin-movil");
+      document.body.classList.add("con-rail-carrito");
+      marcarDockMovilActivo("pedido");
       if (window.innerWidth <= 760) document.body.classList.add("rail-oculto");
       actualizarEstadoVisualRail();
       actualizarBannerColaPendiente();
@@ -4179,14 +4509,11 @@ function repetirPedidoDesdeInicio(folio) {
       }
       document.getElementById("vista-inicio").classList.add("oculto");
       document.getElementById("vista-dashboard").classList.add("oculto");
-      document.getElementById("vista-pedido").classList.add("oculto");
-      document.getElementById("vista-dashboard").classList.add("oculto");
-      document.getElementById("vista-pedido").classList.add("oculto");
-      document.getElementById("btn-toggle-rail").classList.add("oculto");
+      document.getElementById("vista-pedido").classList.add("oculto");document.getElementById("btn-toggle-rail").classList.add("oculto");
       document.getElementById("barra-inferior").classList.add("oculto");
-      document.body.classList.remove("en-inicio-movil");
-  document.body.classList.add("sin-rail");
-  marcarDockMovilActivo("historial");
+      document.body.classList.remove("en-inicio-movil", "en-admin-movil");
+      document.body.classList.add("sin-rail");
+      marcarDockMovilActivo("historial");
       document.getElementById("vista-mis-pedidos").classList.remove("oculto");
       renderMisPedidos();
       refrescarMisPedidos(true);
@@ -4500,15 +4827,13 @@ function repetirPedidoDesdeInicio(folio) {
         document.getElementById("subtitulo-header").textContent = "Panel de Administración";
         document.getElementById("btn-dashboard").textContent = "🥖 Pedidos";
         document.getElementById("btn-mis-pedidos").textContent = "📜 Mis Pedidos";
-        document.getElementById("vista-inicio").classList.add("oculto");
-        document.getElementById("vista-pedido").classList.add("oculto");
-        document.getElementById("vista-mis-pedidos").classList.add("oculto");
+       document.getElementById("vista-inicio").classList.add("oculto");
         document.getElementById("vista-pedido").classList.add("oculto");
         document.getElementById("vista-mis-pedidos").classList.add("oculto");
         document.getElementById("btn-toggle-rail").classList.add("oculto");
         document.getElementById("barra-inferior").classList.add("oculto");
         document.body.classList.remove("en-inicio-movil");
-        document.body.classList.add("sin-rail");
+        document.body.classList.add("sin-rail", "en-admin-movil");
         marcarDockMovilActivo("");
         document.getElementById("vista-dashboard").classList.remove("oculto");
         renderDashboard();
@@ -4576,6 +4901,39 @@ function repetirPedidoDesdeInicio(folio) {
           mostrarAlertaAdmin(err.message || "No se pudo actualizar el Dashboard.", "err");
         }
       }
+    }
+
+    function actualizarCampanaPendientes(cantidad) {
+      const btn = document.getElementById("btn-campana-admin");
+      const badge = document.getElementById("campana-badge");
+      if (!btn || !badge) return;
+      const esAdminActivo = Boolean(estado && estado.esAdmin && estado.cliente);
+      btn.classList.toggle("oculto", !esAdminActivo);
+      if (!esAdminActivo) {
+        badge.classList.add("oculto");
+        return;
+      }
+      const num = Number(cantidad || 0);
+      badge.textContent = num > 99 ? "99+" : String(num);
+      badge.classList.toggle("oculto", num <= 0);
+    }
+    function irAPendientesDesdeCampana() {
+      if (!estado.esAdmin) return;
+      const vistaDash = document.getElementById("vista-dashboard");
+      if (vistaDash && vistaDash.classList.contains("oculto")) {
+        alternarDashboard();
+      }
+      cambiarTabAdmin("pedidos");
+      const selEst = document.getElementById("dash-filtro-estatus");
+      const selRango = document.getElementById("dash-filtro-rango");
+      const inpFecha = document.getElementById("dash-filtro-fecha");
+      if (selRango) selRango.value = "";
+      if (inpFecha) inpFecha.value = "";
+      if (selEst) selEst.value = "Pendiente";
+      renderDashboard();
+      const target = document.getElementById("dash-tarjetas-movil") || document.getElementById("dash-tbody");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      mostrarToast("Mostrando pedidos pendientes.", "ok", 2200);
     }
 
     function limpiarFiltrosDash() {
@@ -4687,12 +5045,38 @@ function repetirPedidoDesdeInicio(folio) {
         return coincideHoy ? acc + Number(p.total || 0) : acc;
       }, 0);
 
-      document.getElementById("dash-k-pedidos").textContent = Number(kpis.totalPedidos || pedidos.length || 0);
-      document.getElementById("dash-k-piezas").textContent = Number(kpis.totalPiezas || 0);
-      document.getElementById("dash-k-ventas").textContent = moneda(kpis.totalVentas || 0);
-      document.getElementById("dash-k-hoy").textContent = moneda(kpis.ventasHoy !== undefined ? kpis.ventasHoy : ventasHoyCalculadas);
-      document.getElementById("dash-k-pendientes").textContent = Number(kpis.pendientes || 0);
-      document.getElementById("dash-k-clientes").textContent = Number(kpis.clientesActivos || 0);
+      const totalPedidosCount = Number(kpis.totalPedidos || pedidos.length || 0);
+      const totalPiezasCount = Number(kpis.totalPiezas || 0);
+      const ventasTotales = kpis.totalVentas || 0;
+      const ventasHoyVal = kpis.ventasHoy !== undefined ? kpis.ventasHoy : ventasHoyCalculadas;
+      const pendientesCount = Number(kpis.pendientes || 0);
+      const clientesActivosCount = Number(kpis.clientesActivos || 0);
+
+      // Elementos Opción 2 (Hero + Mini KPIs)
+      const elVentas = document.getElementById("dash-k-ventas");
+      const elHoySub = document.getElementById("dash-k-hoy-sub");
+      const elPedSub = document.getElementById("dash-k-pedidos-sub");
+
+      if (elVentas) elVentas.textContent = moneda(ventasTotales);
+      if (elHoySub) elHoySub.textContent = "Hoy: " + moneda(ventasHoyVal);
+      if (elPedSub) elPedSub.textContent = totalPedidosCount + (totalPedidosCount === 1 ? " pedido" : " pedidos");
+
+      // Mini KPIs
+      const elPed = document.getElementById("dash-k-pedidos");
+      const elPzs = document.getElementById("dash-k-piezas");
+      const elPend = document.getElementById("dash-k-pendientes");
+      const elCli = document.getElementById("dash-k-clientes");
+
+      if (elPed) elPed.textContent = totalPedidosCount;
+      if (elPzs) elPzs.textContent = totalPiezasCount;
+      if (elPend) elPend.textContent = pendientesCount;
+      if (elCli) elCli.textContent = clientesActivosCount;
+
+      actualizarCampanaPendientes(pendientesCount);
+      const subMov = document.getElementById("dash-subtitulo-movil");
+      if (subMov) {
+        subMov.textContent = "Monitoreo en tiempo real · " + totalPedidosCount + (totalPedidosCount === 1 ? " pedido" : " pedidos");
+      }
 
       const selCli = document.getElementById("dash-filtro-cliente");
       const prevCli = selCli.value;
@@ -4728,8 +5112,12 @@ function repetirPedidoDesdeInicio(folio) {
       ultimosPedidosFiltradosDash = filtrados;
 
       const tbody = document.getElementById("dash-tbody");
+      const tarjetasCont = document.getElementById("dash-tarjetas-movil");
       if (filtrados.length === 0) {
         tbody.innerHTML = '<tr><td colspan="9" style="text-align:center; color:var(--muted); padding:16px;">No hay pedidos para mostrar.</td></tr>';
+        if (tarjetasCont) {
+          tarjetasCont.innerHTML = '<div style="text-align:center; color:var(--muted); padding:16px; font-size:0.84rem;">No hay pedidos para mostrar.</div>';
+        }
         return;
       }
 
@@ -4771,6 +5159,45 @@ function repetirPedidoDesdeInicio(folio) {
           '</td>' +
         '</tr>';
       }).join("");
+
+      if (tarjetasCont) {
+        tarjetasCont.innerHTML = filtrados.map(function(p) {
+          const tienePdf = p.pdfUrl && String(p.pdfUrl).indexOf("http") === 0;
+          const urlDescarga = tienePdf ? obtenerUrlDescargaDrive(p.pdfUrl) : "";
+          const btnPdfMovil = tienePdf
+            ? '<a class="btn btn-secundario btn-mini" href="' + escapeHtml(urlDescarga) + '" download="' + escapeHtml((p.folio || "ticket") + ".pdf") + '" target="_blank" rel="noopener">📄 PDF</a>'
+            : '<button type="button" class="btn btn-secundario btn-mini" disabled>📄 PDF</button>';
+          const estActual = String(p.estatus || "Pendiente");
+          const selectMovil = '<select class="select-estatus ' + claseEstatus(estActual) + '" onchange="cambiarEstatusPedidoAdmin(\'' + escapeHtml(p.folio) + '\', this.value)">' +
+            opcionesEst.map(function(op) {
+              return '<option value="' + escapeHtml(op) + '"' + (op === estActual ? ' selected' : '') + '>' + escapeHtml(op) + '</option>';
+            }).join("") +
+          '</select>';
+          const regDisplay = p.fechaRegistro || p.fechaRegistroISO || "—";
+          const entDisplay = p.fechaEntregaISO || extraerFechaISO(p.fechaEntrega) || p.fechaEntrega || "—";
+
+          return '<article class="dash-card">' +
+            '<div class="dash-card-top">' +
+              '<span class="dash-card-folio">' + escapeHtml(p.folio) + '</span>' +
+              selectMovil +
+            '</div>' +
+            '<div class="dash-card-meta">' +
+              '<span>Cliente: <strong>' + escapeHtml(p.cliente) + '</strong> · ' + Number(p.piezas || 0) + ' pzs</span>' +
+              '<span>Entrega: ' + escapeHtml(entDisplay) + '</span>' +
+            '</div>' +
+            '<div class="dash-card-mid">' +
+              '<span class="dash-card-total">' + moneda(p.total || 0) + '</span>' +
+              '<span style="font-size:0.68rem; color:var(--muted);">Reg: ' + escapeHtml(regDisplay) + '</span>' +
+            '</div>' +
+            '<div class="dash-card-acciones">' +
+              '<button type="button" class="btn btn-primario btn-mini" onclick="cargarPedidoAlCarrito(\'' + escapeHtml(p.folio) + '\', true)">🔁 Repetir</button>' +
+              '<button type="button" class="btn btn-secundario btn-mini" onclick="verTicketPedidoAdmin(\'' + escapeHtml(p.folio) + '\')">🧾 Ticket</button>' +
+              btnPdfMovil +
+              '<button type="button" class="btn btn-peligro" onclick="eliminarPedidoAdmin(\'' + escapeHtml(p.folio) + '\')" aria-label="Eliminar pedido">🗑</button>' +
+            '</div>' +
+          '</article>';
+        }).join("");
+      }
     }
 
     async function cambiarEstatusPedidoAdmin(folio, nuevoEstatus) {
@@ -5266,7 +5693,7 @@ function repetirPedidoDesdeInicio(folio) {
       document.getElementById("subtitulo-header").textContent = CONFIG.negocioSubtitulo;
       document.getElementById("btn-dashboard").classList.add("oculto");
       document.getElementById("sesion-controles").classList.add("oculto");
-      document.body.classList.remove("en-inicio-movil");
+      document.body.classList.remove("en-inicio-movil", "en-admin-movil");
       document.getElementById("vista-inicio").classList.add("oculto");
       document.getElementById("vista-dashboard").classList.add("oculto");
       document.getElementById("vista-mis-pedidos").classList.add("oculto");
